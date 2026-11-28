@@ -476,7 +476,7 @@ drawForm();
 drawReport(true);
 
 /*DATA_START*/
-const API_URL = ''; // Tempel URL Web App dari Apps Script di antara tanda kutip
+const API_URL = 'https://script.google.com/macros/s/AKfycbwDsPTo7d6FVAslbMw0W1s3qc6JcvqSjig5cVFnEse0thVas_sT3VK3xXou-yek_yIy/exec'; // Tempel URL Web App dari Apps Script di antara tanda kutip
 let kode=ls('kode'),busy=false;
 function fromRows(rows){
   return rows.map(r=>({id:String(r.id),t:new Date(r.tgl+'T'+r.jam).getTime(),type:BY_NAME[r.jenis],ml:Number(r.ml)||0,bayi:String(r.bayi||'')}))
