@@ -124,7 +124,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--suf);outline-of
 @media print{body>*:not(#docrep){display:none!important}#docrep{position:static;overflow:visible;padding:0}#docrep .bar,#docrep #docmsg{display:none}}
 
 .tabs{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(60,40,30,.06)}
-.seg{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:transparent;padding:0;border-radius:0}
+.seg{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:transparent;padding:0;border-radius:0}
 .seg button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:.72rem;font-weight:800;border-radius:12px}
 .seg button .ic{font-size:1.3rem;line-height:1.1}
 .seg button[aria-pressed="true"]{background:var(--dbf-s);color:var(--dbf)}
@@ -140,6 +140,45 @@ main{padding-bottom:120px}
 .hero .hmeta{line-height:1.2;margin-top:1px}
 .hero .hmrow{flex-wrap:wrap}.hero .hmrow .lbl{flex:1;min-width:0}
 .hero .hfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;align-items:baseline}.hero .hfoot .today{margin-left:auto}
+
+.agebar{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;margin:0 -16px 4px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.agebar::-webkit-scrollbar{display:none}
+.agebar .chip{flex:none;padding:7px 12px;font-size:.84rem;position:relative}
+.agebar .chip.done{border-color:#bfe3cc;color:#1d6b3a}
+.agebar .chip.now::after{content:"";position:absolute;top:-3px;right:-1px;width:10px;height:10px;border-radius:50%;background:var(--dbf);border:2px solid var(--bg)}
+.agebar .chip.future{opacity:.6}
+.pg h2{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.pg .big2{font-size:1.5rem;font-weight:800;line-height:1.1}
+.pg .big2 small{font-size:.9rem;color:var(--mute);font-weight:700}
+.pbar{height:8px;border-radius:5px;background:var(--line);margin:10px 0 6px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--prh);border-radius:5px}
+.dom{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.dom .dt{width:12px;height:12px;border-radius:50%}
+.ms{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
+.ms:first-of-type{border-top:0}
+.ms .bx{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:transparent;font-weight:800;font-size:.95rem;margin-top:1px}
+.ms.on .bx{background:var(--prh);border-color:var(--prh);color:#fff}
+.ms .tx{font-size:.95rem;font-weight:600;flex:1}
+.ms .tx small{display:block;color:var(--mute);font-weight:600;font-size:.76rem;margin-top:1px}
+.ms.on .tx{color:var(--mute)}
+.dsum{margin-left:auto;font-size:.8rem;font-weight:800;color:var(--mute)}
+.note{background:#fff7e0;border:1px solid #f1dfa6;color:#6b4e00;border-radius:16px;padding:12px 14px;font-size:.88rem;margin-bottom:12px;display:flex;gap:10px}
+@media (prefers-color-scheme:dark){.note{background:#3d3214;border-color:#5b4a1d;color:#f0cf7a}}
+.tip{font-size:.9rem;margin:0;padding-left:18px}.tip li{margin:4px 0}
+.src{font-size:.74rem;color:var(--mute);text-align:center;margin:4px 8px 0}
+.prevlink{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:.88rem;font-weight:700}
+
+.agebar .chip.ok{border-color:#bfe3cc;color:#1d6b3a}
+.agebar .chip.miss{border-color:#f1dfa6;color:#8a5a00}
+.agebar .chip[aria-pressed="true"]{color:var(--bg)}
+.tips{list-style:none;margin:0;padding:0;counter-reset:t}
+.tips li{counter-increment:t;display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-size:.94rem}
+.tips li:first-child{border-top:0}
+.tips li::before{content:counter(t);flex:none;width:24px;height:24px;border-radius:50%;background:var(--dbf-s);color:var(--dbf);font-weight:800;font-size:.82rem;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.card.tipc{border-color:var(--dbf-s)}
+.card.tipc h2{color:var(--dbf)}
+.agetag{font-size:.74rem;font-weight:800;color:var(--mute);margin:-4px 0 8px}
+.prevlink{cursor:pointer}.ms{cursor:pointer}
 </style>
 </head>
 <body>
@@ -160,6 +199,7 @@ main{padding-bottom:120px}
   <button type="button" id="tab-profil" aria-pressed="false"><span class="ic">👶</span>Profil</button>
   <button type="button" id="tab-catat" aria-pressed="true"><span class="ic">✏️</span>Catat</button>
   <button type="button" id="tab-riwayat" aria-pressed="false"><span class="ic">🕘</span>Riwayat</button>
+  <button type="button" id="tab-tonggak" aria-pressed="false"><span class="ic">🌱</span>Tonggak</button>
   <button type="button" id="tab-bagikan" aria-pressed="false"><span class="ic">📤</span>Bagikan</button>
 </div>
 </div>
@@ -315,6 +355,8 @@ main{padding-bottom:120px}
       <div class="toast" id="remindmsg"></div>
     </div>
   </section>
+  <section id="p-tonggak" class="hide"><div id="tgbody"></div></section>
+
   <section id="p-bagikan" class="hide">
     <div class="card">
       <h2>Laporan untuk WhatsApp</h2>
@@ -417,7 +459,7 @@ function status(m){$('sync').textContent=m}
 function sumMl(a){return a.reduce((s,e)=>s+(e.ml||0),0)}
 
 function noon(ms){const d=new Date(ms);d.setHours(12,0,0,0);return d.getTime()}
-let entries=[],sel=null,off=0,custom=false,profiles=[],activeId=null,editId=null,rwDay=noon(Date.now()),weights=[],wRange=0,repKind=0,rwView=0,dRange=7,wRef=true,heights=[],rawH=[],gKind=0,cKind=0,rKind=0,hRange=0,hRef=true,pfJk='';
+let entries=[],sel=null,off=0,custom=false,profiles=[],activeId=null,editId=null,rwDay=noon(Date.now()),weights=[],wRange=0,repKind=0,rwView=0,dRange=7,wRef=true,heights=[],rawH=[],gKind=0,cKind=0,miles=[],msSel=-1,rKind=0,hRange=0,hRef=true,pfJk='';
 function setEntries(a){entries=[...a].sort((x,y)=>y.t-x.t);renderAll()}
 function setProfiles(a){
   profiles=[...a].sort((x,y)=>(x.dibuat||0)-(y.dibuat||0));
@@ -502,8 +544,64 @@ function renderProfiles(){
       +'<div class="acts">'+(on?'':'<button type="button" data-pick="'+esc(p.id)+'">Pilih</button>')+'<button type="button" data-edit="'+esc(p.id)+'">Ubah</button></div></div>';
   }).join('');
 }
-function renderAll(){renderHero();renderToday();renderList();renderBabyBar();renderProfiles();renderWeight();renderHeight();renderAlerts();renderKinds();renderHdr();renderSumCard();renderDaily();drawReport(false);bkSummary()}
-function pickBaby(id){activeId=id;ls('bayi_aktif',id);repDirty=false;renderAll();drawReport(true)}
+/* ---------- tonggak perkembangan (acuan CDC "Learn the Signs. Act Early", revisi 2022) ---------- */
+const MS=[{"l":"2 bln","f":"2 bulan","mo":2,"d":[["Tenang saat diajak bicara atau digendong","Menatap wajah Ibu/Ayah","Tampak senang saat Ibu/Ayah mendekat","Tersenyum saat diajak bicara atau tersenyum padanya"],["Mengeluarkan suara selain menangis","Terkejut atau bereaksi pada suara keras"],["Mengikuti gerakan orang dengan matanya","Menatap mainan selama beberapa detik"],["Mengangkat kepala saat tengkurap","Menggerakkan kedua tangan dan kedua kaki","Membuka telapak tangan sebentar"]],"t":["Tanggapi suaranya dengan hangat, ajak bicara dan bacakan buku.","Peluk dan gendong sesering mungkin. Buat rutinitas harian yang tenang.","Waktu tengkurap sebentar dengan mainan sejajar matanya, selalu diawasi."]},{"l":"4 bln","f":"4 bulan","mo":4,"d":[["Tersenyum sendiri untuk menarik perhatian","Terkekeh saat diajak bercanda","Menatap, bergerak, atau bersuara agar Ibu/Ayah memperhatikan"],["Mengeluarkan suara \"oooo\" atau \"aahh\"","Membalas bila diajak bicara","Menoleh ke arah suara Ibu/Ayah"],["Membuka mulut saat melihat payudara atau botol ketika lapar","Menatap tangannya sendiri dengan penuh minat"],["Kepala tegak saat digendong","Menggenggam mainan yang diletakkan di tangannya","Mengayunkan tangan ke arah mainan","Memasukkan tangan ke mulut","Menumpu badan pada siku saat tengkurap"]],"t":["Beri kesempatan menjangkau dan menendang dengan aman.","Pilih mainan yang mudah digenggam, biarkan ia memegang benda yang aman.","Kurangi waktu di ayunan atau kursi bayi. Biarkan ia bebas bergerak."]},{"l":"6 bln","f":"6 bulan","mo":6,"d":[["Mengenali orang yang dikenal","Senang melihat dirinya di cermin","Tertawa"],["Bergantian bersuara dengan Ibu/Ayah","Meniup gelembung dengan bibir","Memekik riang"],["Memasukkan benda ke mulut untuk menjelajah","Meraih mainan yang diinginkan","Menutup bibir tanda menolak makanan"],["Berguling dari tengkurap ke telentang","Menumpu badan dengan tangan lurus saat tengkurap","Bertumpu pada tangan saat duduk"]],"t":["Main balas-balasan suara. Kalau ia bersuara, tirukan lalu tunggu ia membalas.","Tunjuk dan sebut nama benda di sekitarnya.","Letakkan mainan agak jauh agar ia berusaha berguling mendekat."]},{"l":"9 bln","f":"9 bulan","mo":9,"d":[["Malu atau takut pada orang asing","Menunjukkan beberapa ekspresi wajah, seperti senang, sedih, marah","Menoleh saat namanya dipanggil","Bereaksi saat Ibu/Ayah pergi, misalnya melihat atau merengek","Tertawa saat main cilukba"],["Mengulang suku kata, seperti \"mamama\" atau \"bababa\"","Mengangkat tangan minta digendong"],["Mencari benda yang dijatuhkan","Memukulkan dua benda satu sama lain"],["Duduk sendiri tanpa ditopang","Memindahkan benda dari satu tangan ke tangan lain","Menyapu makanan ke arahnya dengan jari"]],"t":["Ulangi celotehnya dengan kata yang benar, misalnya \"ma-ma, mama\".","Main cilukba dan petak umpet. Ajari melambaikan tangan \"dadah\".","Biarkan ia mencoba makan sendiri. Kalau pergi, pamit singkat dan tenang."]},{"l":"1 th","f":"1 tahun","mo":12,"d":[["Bermain tepuk tangan atau permainan sederhana lain"],["Melambaikan tangan \"dadah\"","Memanggil Ibu/Ayah dengan \"mama\", \"papa\", atau nama khusus","Mengerti arti kata \"tidak\""],["Memasukkan benda ke dalam wadah","Mencari benda yang disembunyikan di bawah kain"],["Berdiri sambil berpegangan","Berjalan sambil berpegangan pada perabot","Minum dari cangkir yang dipegangkan","Mengambil benda kecil dengan jempol dan jari"]],"t":["Puji perilaku baik. Sebut nama benda yang ia tunjuk.","Amankan rumah: tutup stopkontak, jauhkan benda kecil dan tajam.","Kenalkan tekstur makanan yang beragam. Beri air atau susu di cangkir."]},{"l":"15 bln","f":"15 bulan","mo":15,"d":[["Meniru permainan anak lain","Menunjukkan benda yang disukainya pada Ibu/Ayah","Bertepuk tangan saat senang","Memeluk boneka atau mainan","Menunjukkan sayang pada orang yang dekat"],["Mengucap satu atau dua kata selain \"mama\" dan \"papa\"","Menoleh ke benda yang disebutkan namanya","Mengerti perintah yang disertai isyarat","Menunjuk untuk meminta sesuatu atau minta tolong"],["Memakai benda sehari-hari dengan benar, seperti telepon, cangkir, buku","Menumpuk minimal dua benda kecil"],["Melangkah beberapa langkah sendiri","Makan beberapa makanan dengan jarinya"]],"t":["Tambahkan kata-kata dari apa yang ia ucapkan. Contoh: ia bilang \"air\", Ibu jawab \"mau air minum?\".","Libatkan dalam kegiatan harian, misalnya memasukkan mainan ke keranjang.","Latih memakai cangkir dan sendok. Jaga rutinitas tidur. Rewel itu wajar."]},{"l":"18 bln","f":"18 bulan","mo":18,"d":[["Menjauh tapi memeriksa Ibu/Ayah masih dekat","Menunjuk untuk memperlihatkan hal menarik","Mengulurkan tangan untuk dicuci","Melihat halaman buku bersama Ibu/Ayah","Membantu berpakaian dengan memasukkan tangan atau kaki"],["Mengucap tiga kata atau lebih selain \"mama\" dan \"papa\"","Menuruti perintah satu langkah tanpa isyarat"],["Meniru pekerjaan rumah, misalnya menyapu","Bermain sederhana dengan mainan, seperti mendorong mobil-mobilan"],["Berjalan tanpa berpegangan","Mencoret-coret","Minum dari cangkir terbuka, kadang tumpah","Makan dengan jari dan mulai mencoba sendok","Naik turun perabot sendiri"]],"t":["Puji perilaku baik. Beri pilihan sederhana, misalnya \"mau baju merah atau biru?\".","Dorong main pura-pura, seperti menyuapi boneka.","Belum perlu latihan toilet. Biasanya baru siap sekitar usia 2 sampai 3 tahun."]},{"l":"2 th","f":"2 tahun","mo":24,"d":[["Peduli saat orang lain terluka atau sedih","Melihat wajah Ibu/Ayah untuk memahami situasi baru"],["Menunjuk gambar di buku saat disebutkan namanya","Memakai kalimat dua kata, seperti \"mau susu\"","Menunjuk sedikitnya dua bagian tubuh saat diminta","Memakai isyarat selain melambai dan menunjuk"],["Mencoba tombol, sakelar, atau kenop pada mainan","Bermain dengan lebih dari satu mainan sekaligus","Memegang sesuatu dengan satu tangan sambil tangan lain bekerja, misalnya membuka tutup"],["Menendang bola","Berlari","Menaiki beberapa anak tangga dengan atau tanpa bantuan","Makan dengan sendok"]],"t":["Bantu ia melafalkan bunyi kata. Ajak bermain bersama anak lain dan ajarkan berbagi.","Libatkan saat waktu makan. Main bola atau permainan gerak sederhana.","Sediakan kertas dan krayon untuk mencoret."]}];
+const MSDOM=[['Sosial & emosi','#d9577a'],['Bahasa & suara','#6a5acd'],['Berpikir & belajar','#d98a14'],['Gerak & fisik','#22968e']];
+function setMiles(a){miles=(a||[]).filter(x=>x&&typeof x.id==='string'&&typeof x.bayi==='string'&&typeof x.key==='string');renderAll()}
+function mid(b,k){return 'm_'+b+'_'+k}
+function msKey(mo,di,j){return mo+'.'+di+'.'+j}
+function msValid(k){const p=String(k).split('.').map(Number),A=MS.find(x=>x.mo===p[0]);return !!(A&&A.d[p[1]]&&p[2]>=0&&p[2]<A.d[p[1]].length&&p.length===3)}
+function msTotal(A){return A.d.reduce((s,x)=>s+x.length,0)}
+function msSet(b){return new Set(miles.filter(m=>m.bayi===b).map(m=>m.key))}
+function msDone(b,A){const S=msSet(b);let c=0;A.d.forEach((x,di)=>x.forEach((_,j)=>{if(S.has(msKey(A.mo,di,j)))c++}));return c}
+function msNow(p){if(!p||!p.lahir)return 0;const m=ageM(p.lahir,Date.now());let i=0;MS.forEach((A,k)=>{if(m>=A.mo)i=k});return i}
+function renderMiles(){
+  const el=$('tgbody');if(!el)return;
+  const a=active();
+  if(!a||!a.lahir){el.innerHTML='<div class="card"><h2>Pilih profil dulu</h2><p class="sub" style="margin:0">Ceklist perkembangan dibuat untuk tiap bayi. Buat profil di tab Profil.</p></div>';return}
+  const now=msNow(a),cur=(msSel>=0&&msSel<MS.length)?msSel:now,A=MS[cur],S=msSet(a.id),nm=esc(a.nama);
+  const chips=MS.map((x,i)=>{const c=msDone(a.id,x),t=msTotal(x);let cls=i<now?(c===t?'ok':'miss'):(i===now?'now':'future');return '<button type="button" class="chip '+cls+'" data-ai="'+i+'" aria-pressed="'+(i===cur)+'">'+(cls==='ok'?'✓ ':'')+x.l+'</button>'}).join('');
+  const c=msDone(a.id,A),t=msTotal(A),young=ageM(a.lahir,Date.now())<2&&cur===0;
+  let h='<div class="agebar" id="tgages">'+chips+'</div>';
+  h+='<div class="card pg"><h2>Usia '+nm+(cur===now?' <span class="badge">Usia sekarang</span>':'')+'</h2><div class="big2">'+c+' <small>dari '+t+' sudah bisa</small></div><div class="pbar"><i style="width:'+Math.round(c/t*100)+'%"></i></div><div class="sub" style="margin:0">'+(young?'Ceklist pertama untuk usia 2 bulan. '+nm+' belum 2 bulan, jadi wajar kalau belum semua bisa.':'Ceklist usia <b>'+A.f+'</b>. Centang yang sudah dilakukan '+nm+'.')+'</div></div>';
+  A.d.forEach((items,di)=>{
+    const k=items.filter((_,j)=>S.has(msKey(A.mo,di,j))).length;
+    h+='<div class="card"><h2 class="dom"><span class="dt" style="background:'+MSDOM[di][1]+'"></span>'+MSDOM[di][0]+'<span class="dsum">'+k+'/'+items.length+'</span></h2>'
+     +items.map((x,j)=>{const key=msKey(A.mo,di,j),on=S.has(key);return '<div class="ms'+(on?' on':'')+'" role="checkbox" aria-checked="'+on+'" tabindex="0" data-k="'+key+'"><div class="bx">✓</div><div class="tx">'+esc(x)+'</div></div>'}).join('')+'</div>';
+  });
+  h+='<div class="card tipc"><h2>Saran stimulasi usia '+A.f+'</h2><ol class="tips">'+A.t.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>';
+  h+='<div class="note"><span>💛</span><span><b>Belum semua bisa? Tidak apa-apa.</b> Tiap anak punya kecepatan sendiri. Tapi bila banyak yang belum bisa, atau kemampuan yang dulu sudah bisa jadi hilang, bicarakan dengan dokter anak.</span></div>';
+  const miss=[];for(let i=0;i<now;i++)if(msDone(a.id,MS[i])<msTotal(MS[i]))miss.push(i);
+  if(miss.length)h+='<div class="prevlink" data-go="'+miss[0]+'"><span>Ada tonggak usia '+miss.map(i=>MS[i].l).join(', ')+' yang belum dicentang</span><span style="color:var(--mute)">›</span></div>';
+  h+='<p class="src">Acuan: CDC "Learn the Signs. Act Early" (revisi 2022): hal yang bisa dilakukan sekitar 75% anak pada usia itu. Ini bukan pengganti pemeriksaan dokter.</p>';
+  const sc=el.querySelector('#tgages'),sl=sc?sc.scrollLeft:0;
+  el.innerHTML=h;
+  const n=el.querySelector('#tgages');if(n){const p=n.querySelector('[aria-pressed="true"]');n.scrollLeft=sl;if(p&&(p.offsetLeft<sl||p.offsetLeft+p.offsetWidth>sl+n.clientWidth))n.scrollLeft=Math.max(0,p.offsetLeft-16)}
+}
+async function msToggle(key){
+  const a=active();if(!a||!msValid(key))return;
+  const id=mid(a.id,key),has=miles.some(m=>m.id===id),before=miles,rec={id:id,bayi:a.id,key:key,t:Date.now()};
+  setMiles(has?miles.filter(m=>m.id!==id):miles.concat([rec]));
+  try{if(has)await store.delMile(id);else await store.saveMile(rec)}
+  catch(e){setMiles(before);status('Gagal menyimpan centang ('+((e&&e.message)||'tidak diketahui')+'). Coba lagi.')}
+}
+function msDoc(a){
+  if(!a.lahir)return '';
+  const now=msNow(a),A=MS[now],S=msSet(a.id),miss=[];
+  A.d.forEach((x,di)=>x.forEach((t,j)=>{if(!S.has(msKey(A.mo,di,j)))miss.push(t)}));
+  const rows=MS.slice(0,now+1).map(x=>'<tr><td>'+x.f+'</td><td>'+msDone(a.id,x)+' dari '+msTotal(x)+'</td></tr>').join('');
+  return '<h2>Tonggak perkembangan</h2><table><tr><th>Usia</th><th>Sudah bisa</th></tr>'+rows+'</table>'
+   +'<p>'+(miss.length?'Belum dicentang pada usia '+A.f+':<br>'+miss.map(esc).join('<br>'):'Semua tonggak usia '+A.f+' sudah dicentang.')+'</p>';
+}
+function msEv(ev){
+  const k=ev.target.closest('[data-k]');if(k){msToggle(k.dataset.k);return}
+  const c=ev.target.closest('[data-ai]');if(c){msSel=+c.dataset.ai;renderMiles();return}
+  const g=ev.target.closest('[data-go]');if(g){msSel=+g.dataset.go;renderMiles();try{window.scrollTo(0,0)}catch(e){}}
+}
+$('tgbody').onclick=msEv;
+$('tgbody').onkeydown=ev=>{if((ev.key===' '||ev.key==='Enter')&&ev.target.closest('[data-k]')){ev.preventDefault();msEv(ev)}};
+function renderAll(){renderHero();renderToday();renderList();renderBabyBar();renderProfiles();renderWeight();renderHeight();renderAlerts();renderKinds();renderHdr();renderSumCard();renderMiles();renderDaily();drawReport(false);bkSummary()}
+function pickBaby(id){activeId=id;msSel=-1;ls('bayi_aktif',id);repDirty=false;renderAll();drawReport(true)}
 
 /* ---------- formulir ---------- */
 function mlVal(){return Math.max(0,Math.min(1000,Math.round(Number($('ml').value)||0)))}
@@ -536,10 +634,10 @@ window.addEventListener('resize',setHH);window.addEventListener('load',setHH);
 if(window.ResizeObserver&&$('top'))new ResizeObserver(setHH).observe($('top'));
 setHH();
 function tab(w){
-  ['catat','riwayat','bagikan','profil'].forEach(x=>{$('p-'+x).classList.toggle('hide',w!==x);$('tab-'+x).setAttribute('aria-pressed',w===x)});
+  ['catat','riwayat','tonggak','bagikan','profil'].forEach(x=>{$('p-'+x).classList.toggle('hide',w!==x);$('tab-'+x).setAttribute('aria-pressed',w===x)});
   try{window.scrollTo(0,0)}catch(e){}
 }
-$('tab-catat').onclick=()=>tab('catat');$('tab-riwayat').onclick=()=>tab('riwayat');$('tab-bagikan').onclick=()=>tab('bagikan');$('tab-profil').onclick=()=>tab('profil');$('gotoprof').onclick=()=>tab('profil');
+$('tab-catat').onclick=()=>tab('catat');$('tab-riwayat').onclick=()=>tab('riwayat');$('tab-bagikan').onclick=()=>tab('bagikan');$('tab-profil').onclick=()=>tab('profil');$('tab-tonggak').onclick=()=>tab('tonggak');$('gotoprof').onclick=()=>tab('profil');
 
 let snT;
 function snack(msg,fn){
@@ -656,11 +754,11 @@ $('pfsave').onclick=async()=>{
 $('pfdel').onclick=async()=>{
   const p=profiles.find(x=>x.id===editId);if(!p)return;
   if(!confirm('Hapus profil '+p.nama+'? Semua catatan minumnya ikut terhapus dan tidak bisa dikembalikan.'))return;
-  const ids=entries.filter(e=>ownerOf(e)===p.id).map(e=>e.id),pe=entries,pp=profiles,pw=rawW,wids=rawW.filter(w=>w.bayi===p.id).map(w=>w.id),ph=rawH,hids=rawH.filter(h=>h.bayi===p.id).map(h=>h.id);
+  const ids=entries.filter(e=>ownerOf(e)===p.id).map(e=>e.id),pe=entries,pp=profiles,pw=rawW,wids=rawW.filter(w=>w.bayi===p.id).map(w=>w.id),ph=rawH,hids=rawH.filter(h=>h.bayi===p.id).map(h=>h.id),pm=miles,mids=miles.filter(m=>m.bayi===p.id).map(m=>m.id);
   const rest=entries.filter(e=>ownerOf(e)!==p.id);
-  setProfiles(profiles.filter(x=>x.id!==p.id));setEntries(rest);setWeights(rawW.filter(w=>w.bayi!==p.id));setHeights(rawH.filter(h=>h.bayi!==p.id));closeForm();
-  try{await store.delProfile(p.id,ids,wids,hids)}
-  catch(e){setProfiles(pp);setEntries(pe);setWeights(pw);setHeights(ph);openForm(p.id);pmsg('Gagal menghapus profil. Coba lagi.')}
+  setProfiles(profiles.filter(x=>x.id!==p.id));setEntries(rest);setWeights(rawW.filter(w=>w.bayi!==p.id));setHeights(rawH.filter(h=>h.bayi!==p.id));setMiles(miles.filter(m=>m.bayi!==p.id));closeForm();
+  try{await store.delProfile(p.id,ids,wids,hids,mids)}
+  catch(e){setProfiles(pp);setEntries(pe);setWeights(pw);setHeights(ph);setMiles(pm);openForm(p.id);pmsg('Gagal menghapus profil. Coba lagi.')}
 };
 
 /* ---------- acuan WHO (berat menurut umur, persentil 3, 15, 50, 85, 97) ---------- */
@@ -830,10 +928,12 @@ function planBackup(c){
   const dropH=rawH.filter(o=>hk.has(wk(o))&&!hids.has(o.id)).map(o=>o.id);
   const chH=inH.filter(h=>!heights.some(o=>o.id===h.id&&o.cm===h.cm&&o.t===h.t)).length;
   const H=new Map(rawH.filter(o=>!dropH.includes(o.id)).map(h=>[h.id,h]));inH.forEach(h=>H.set(h.id,h));
+  const inM=(c.m||[]).filter(m=>msValid(m.key)).map(m=>{const b=rb(m.bayi);return {id:mid(b,m.key),bayi:b,key:m.key,t:m.t}});
+  const M=new Map(miles.map(m=>[m.id,m]));let newM=0;inM.forEach(m=>{if(!M.has(m.id)){newM++;M.set(m.id,m)}});
   const E=new Map(entries.map(e=>[e.id,e]));inE.forEach(e=>E.set(e.id,e));
   const W=new Map(rawW.filter(o=>!drop.includes(o.id)).map(w=>[w.id,w]));inW.forEach(w=>W.set(w.id,w));
   const P=profiles.map(p=>mergeP.find(m=>m.id===p.id)||p).concat(newP);
-  return {P:P,E:[...E.values()],W:[...W.values()],inE:inE,inW:inW,drop:drop,saveP:mergeP.concat(newP),H:[...H.values()],inH:inH,dropH:dropH,babies:[...new Set(inW.map(w=>w.bayi))],babiesH:[...new Set(inH.map(h=>h.bayi))],stats:{e:newE,w:chW,h:chH,p:newP.length}};
+  return {P:P,E:[...E.values()],W:[...W.values()],inE:inE,inW:inW,drop:drop,saveP:mergeP.concat(newP),H:[...H.values()],inH:inH,dropH:dropH,babies:[...new Set(inW.map(w=>w.bayi))],babiesH:[...new Set(inH.map(h=>h.bayi))],stats:{e:newE,w:chW,h:chH,p:newP.length,m:newM},M:[...M.values()],inM:inM};
 }
 function statText(s){
   const a=[];
@@ -841,25 +941,26 @@ function statText(s){
   if(s.w)a.push(s.w+' catatan berat (baru atau diperbarui)');
   if(s.h)a.push(s.h+' catatan tinggi (baru atau diperbarui)');
   if(s.p)a.push(s.p+' profil baru');
+  if(s.m)a.push(s.m+' tonggak baru');
   return a.join(', ');
 }
 async function applyPlan(pl){
-  const pe=entries,pp=profiles,pw=rawW,ph=rawH;
-  setProfiles(pl.P);setEntries(pl.E);setWeights(pl.W);setHeights(pl.H);
+  const pe=entries,pp=profiles,pw=rawW,ph=rawH,pm=miles;
+  setProfiles(pl.P);setEntries(pl.E);setWeights(pl.W);setHeights(pl.H);setMiles(pl.M);
   bkm('Menyimpan...');
   try{
     if(typeof store.bulk==='function')await store.bulk();
-    else{for(const x of pl.saveP)await store.saveProfile(x);for(const x of pl.inE)await store.add(x);for(const id of pl.drop)await store.delWeight(id);for(const x of pl.inW)await store.saveWeight(x);for(const id of pl.dropH)await store.delHeight(id);for(const x of pl.inH)await store.saveHeight(x)}
+    else{for(const x of pl.saveP)await store.saveProfile(x);for(const x of pl.inE)await store.add(x);for(const id of pl.drop)await store.delWeight(id);for(const x of pl.inW)await store.saveWeight(x);for(const id of pl.dropH)await store.delHeight(id);for(const x of pl.inH)await store.saveHeight(x);for(const x of pl.inM)await store.saveMile(x)}
     for(const b of pl.babies)await syncBB(b);
     for(const b of pl.babiesH)await syncTB(b);
     bkm('Pemulihan selesai: '+(statText(pl.stats)||'tidak ada data baru')+'.');
-  }catch(e){setProfiles(pp);setEntries(pe);setWeights(pw);setHeights(ph);bkm('Gagal memulihkan ('+((e&&e.message)||'tidak diketahui')+').')}
+  }catch(e){setProfiles(pp);setEntries(pe);setWeights(pw);setHeights(ph);setMiles(pm);bkm('Gagal memulihkan ('+((e&&e.message)||'tidak diketahui')+').')}
 }
 async function restoreC(c){
-  if(!c||(!c.e.length&&!c.p.length&&!c.w.length&&!c.h.length)){bkm('File kosong atau formatnya tidak dikenali. Pakai file Excel (.xlsx) atau CSV hasil unduhan aplikasi ini.');return}
+  if(!c||(!c.e.length&&!c.p.length&&!c.w.length&&!c.h.length&&!(c.m||[]).length)){bkm('File kosong atau formatnya tidak dikenali. Pakai file Excel (.xlsx) atau CSV hasil unduhan aplikasi ini.');return}
   const pl=planBackup(c),s=pl.stats;
   const sk=c.skipped?' ('+c.skipped+' baris dilewati karena tidak lengkap)':'';
-  if(!s.e&&!s.w&&!s.p&&!s.h){bkm('Tidak ada data baru di file ini. Semuanya sudah ada di perangkat ini.'+sk);return}
+  if(!s.e&&!s.w&&!s.p&&!s.h&&!s.m){bkm('Tidak ada data baru di file ini. Semuanya sudah ada di perangkat ini.'+sk);return}
   if(!confirm('Pulihkan data? Ditemukan '+statText(s)+'.'+sk+' Data yang sudah ada tidak dihapus.'))return;
   await applyPlan(pl);
 }
@@ -1113,6 +1214,7 @@ function docBody(){
    +'<h2>Grafik berat badan</h2>'+b1.innerHTML+'<h2>Grafik tinggi badan</h2>'+b2.innerHTML
    +'<h2>Riwayat berat</h2><table><tr><th>Tanggal</th><th>Berat</th><th>Catatan</th></tr>'+rows(W,w=>kg(w.kg))+'</table>'
    +'<h2>Riwayat tinggi</h2><table><tr><th>Tanggal</th><th>Tinggi</th><th>Catatan</th></tr>'+rows(H,w=>cmTxt(w.cm))+'</table>'
+   +msDoc(a)
    +'<h2>Minum 7 hari terakhir</h2><p>'+(days?'Rata-rata '+nf2(cnt/days,1)+' kali minum per hari, jumlah terukur '+Math.round(tot/days)+' ml per hari ('+days+' hari ada catatan). ASI langsung tidak terukur dalam ml.':'Belum ada catatan minum.')+'</p>'
    +'<p><small>Acuan: WHO Child Growth Standards (persentil 3, 15, 50, 85, 97). Laporan ini panduan untuk membantu diskusi dengan dokter atau bidan, bukan diagnosis.</small></p>';
 }
@@ -1133,7 +1235,7 @@ $('docdl').onclick=async()=>{
 /* ----- ekspor: Excel (.xlsx) dan CSV ----- */
 const XMIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 let bkScope='total';
-const TBLN=['Profil','Minum','Berat','Tinggi'];
+const TBLN=['Profil','Minum','Berat','Tinggi','Tonggak'];
 function umurBln(b,t){const p=profiles.find(x=>x.id===b);return p&&p.lahir?Math.round(ageM(p.lahir,t)*10)/10:''}
 function tables(){
   const asc=(x,y)=>x.t-y.t,nm=bayiNama;
@@ -1141,12 +1243,13 @@ function tables(){
     Profil:{head:['id','nama','lahir','jk','bb_kg','tgl_bb','tb_cm','dibuat_ms'],rows:profiles.map(p=>[p.id,p.nama,p.lahir,p.jk||'',p.bb||'',p.bbt?ymd(p.bbt):'',p.tb||'',String(p.dibuat||0)])},
     Minum:{head:['id','bayi_id','bayi','tanggal','jam','jenis','ml','waktu_ms'],rows:[...entries].sort(asc).map(e=>{const b=ownerOf(e);return [e.id,b,nm(b),ymd(e.t),hm(e.t).replace('.',':'),NAMES[e.type],e.ml||'',String(e.t)]})},
     Berat:{head:['id','bayi_id','bayi','tanggal','umur_bln','berat_kg','catatan'],rows:[...weights].sort(asc).map(w=>[w.id,w.bayi,nm(w.bayi),ymd(w.t),umurBln(w.bayi,w.t),w.kg,w.cat||''])},
-    Tinggi:{head:['id','bayi_id','bayi','tanggal','umur_bln','tinggi_cm','catatan'],rows:[...heights].sort(asc).map(h=>[h.id,h.bayi,nm(h.bayi),ymd(h.t),umurBln(h.bayi,h.t),h.cm,h.cat||''])}
+    Tinggi:{head:['id','bayi_id','bayi','tanggal','umur_bln','tinggi_cm','catatan'],rows:[...heights].sort(asc).map(h=>[h.id,h.bayi,nm(h.bayi),ymd(h.t),umurBln(h.bayi,h.t),h.cm,h.cat||''])},
+    Tonggak:{head:['id','bayi_id','bayi','kunci','umur_bln','kelompok','tonggak','dicentang'],rows:[...miles].filter(m=>msValid(m.key)).sort(asc).map(m=>{const p=m.key.split('.').map(Number),A=MS.find(x=>x.mo===p[0]);return [m.id,m.bayi,nm(m.bayi),m.key,A.mo,MSDOM[p[1]][0],A.d[p[1]][p[2]],ymd(m.t)]})}
   };
 }
 function bkNames(){return bkScope==='total'?TBLN:[bkScope]}
 function bkInfoText(){
-  const t=tables(),n=bkNames().map(k=>t[k].rows.length+' '+({Profil:'profil',Minum:'catatan minum',Berat:'catatan berat',Tinggi:'catatan tinggi'})[k]);
+  const t=tables(),n=bkNames().map(k=>t[k].rows.length+' '+({Profil:'profil',Minum:'catatan minum',Berat:'catatan berat',Tinggi:'catatan tinggi',Tonggak:'tonggak tercentang'})[k]);
   return 'Isi file: '+n.join(', ')+'.';
 }
 function bkSummary(){mark($('bkscope'),bkScope);$('bkinfo').textContent=bkInfoText()}
@@ -1217,7 +1320,7 @@ async function bkExport(kind,share){
   if(ok)ls('minum-cadangan',String(Date.now()));
   bkm(ok?(share?'Berbagi langsung tidak tersedia di sini, jadi file diunduh: ':'File diunduh: ')+info:'Unduhan tidak bisa dimulai dari sini.');
 }
-mkChips($('bkscope'),[['Semua data','total'],['Profil','Profil'],['Minum','Minum'],['Berat','Berat'],['Tinggi','Tinggi']],v=>{bkScope=v;bkSummary()});
+mkChips($('bkscope'),[['Semua data','total'],['Profil','Profil'],['Minum','Minum'],['Berat','Berat'],['Tinggi','Tinggi'],['Tonggak','Tonggak']],v=>{bkScope=v;bkSummary()});
 $('bkxlsx').onclick=()=>bkExport('xlsx',false);
 $('bkcsv').onclick=()=>bkExport('csv',false);
 $('bkshare').onclick=()=>bkExport('xlsx',true);
@@ -1294,6 +1397,7 @@ function classify(o){
   if('ml' in o&&'jenis' in o)return 'Minum';
   if('berat_kg' in o)return 'Berat';
   if('tinggi_cm' in o)return 'Tinggi';
+  if('kunci' in o)return 'Tonggak';
   if('nama' in o&&'lahir' in o)return 'Profil';
   return '';
 }
@@ -1311,7 +1415,7 @@ function xTime(v){
   const m=String(v==null?'':v).match(/(\d{1,2})[:.](\d{2})/);return m?pad(+m[1])+':'+m[2]:'';
 }
 function tablesToC(T0){
-  const c={e:[],p:[],w:[],h:[]},profs=[];let skipped=0;
+  const c={e:[],p:[],w:[],h:[],m:[]},profs=[];let skipped=0;
   (T0.Profil||[]).forEach(o=>{
     const nama=String(o.nama||'').trim().slice(0,30),lahir=xDate(o.lahir);
     if(!nama||!lahir){skipped++;return}
@@ -1338,6 +1442,11 @@ function tablesToC(T0){
     if(!b||!d||!numOk(v,20,130)){skipped++;return}
     const h={id:'',bayi:b,t:new Date(d+'T12:00').getTime(),cm:v},cat=String(o.catatan||'').trim().slice(0,80);if(cat)h.cat=cat;c.h.push(h);
   });
+  (T0.Tonggak||[]).forEach(o=>{
+    const k=String(o.kunci||'').trim(),b=who(o);
+    if(!b||!msValid(k)){skipped++;return}
+    const d=xDate(o.dicentang);c.m.push({id:mid(b,k),bayi:b,key:k,t:d?new Date(d+'T12:00').getTime():Date.now()});
+  });
   c.skipped=skipped;
   return c;
 }
@@ -1349,8 +1458,8 @@ async function readImport(f){
     return tablesToC(T0);
   }
   const txt=new TextDecoder('utf-8').decode(u8).replace(/^﻿/,'');
-  if(txt.trim()[0]==='{'){let o;try{o=JSON.parse(txt)}catch(e){return null}const c=cleanBackup(o);if(c)c.h=[];return c}
-  const objs=toObjs(parseCSV(txt)),T0={Profil:[],Minum:[],Berat:[],Tinggi:[]};
+  if(txt.trim()[0]==='{'){let o;try{o=JSON.parse(txt)}catch(e){return null}const c=cleanBackup(o);if(c){c.h=[];c.m=[]}return c}
+  const objs=toObjs(parseCSV(txt)),T0={Profil:[],Minum:[],Berat:[],Tinggi:[],Tonggak:[]};
   objs.forEach(o=>{
     const k=('data' in o)?(TBLN.find(t=>t.toLowerCase()===String(o.data).trim().toLowerCase())||''):classify(o);
     if(k)T0[k].push(o);
@@ -1505,7 +1614,7 @@ drawReport(true);
 
 /*DATA_START*/
 let booted=false;
-const KEYS={e:'minum-bayi',p:'minum-profil',w:'minum-berat',old:'minum-ukur',h:'minum-tinggi'};
+const KEYS={e:'minum-bayi',p:'minum-profil',w:'minum-berat',old:'minum-ukur',h:'minum-tinggi',m:'minum-tonggak'};
 /* Simpan ganda: localStorage + IndexedDB. Jika salah satunya terhapus, yang lain memulihkan. */
 let idbP=null;
 function idb(){return idbP||(idbP=new Promise((res,rej)=>{try{const r=indexedDB.open('minum-bayi-db',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))}
@@ -1514,8 +1623,8 @@ function idbPut(v){return idb().then(db=>new Promise((res,rej)=>{const t=db.tran
 function persist(){
   if(!booted)return;
   const e=JSON.stringify(entries),p=JSON.stringify(profiles),w=JSON.stringify(rawW),h=JSON.stringify(rawH);
-  ls(KEYS.e,e);ls(KEYS.p,p);ls(KEYS.w,w);ls(KEYS.h,h);
-  idbPut({v:3,saved:Date.now(),e:entries,p:profiles,w:rawW,h:rawH}).catch(()=>{});
+  ls(KEYS.e,e);ls(KEYS.p,p);ls(KEYS.w,w);ls(KEYS.h,h);ls(KEYS.m,JSON.stringify(miles));
+  idbPut({v:3,saved:Date.now(),e:entries,p:profiles,w:rawW,h:rawH,m:miles}).catch(()=>{});
 }
 function lsJSON(k){try{const a=JSON.parse(ls(k)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
 function mergeById(...lists){const m=new Map();lists.forEach(l=>(l||[]).forEach(x=>{if(x&&x.id!==undefined&&!m.has(x.id))m.set(x.id,x)}));return [...m.values()]}
@@ -1532,6 +1641,8 @@ const localStore={
   async delWeight(){persist()},
   async saveHeight(){persist()},
   async delHeight(){persist()},
+  async saveMile(){persist()},
+  async delMile(){persist()},
   async bulk(){persist()}
 };
 /* ---------- sinkron antar HP lewat Google Sheets (Apps Script) ---------- */
@@ -1562,7 +1673,8 @@ function syAll(rm){
   entries.forEach(e=>ops.push({c:'feeds',id:e.id,d:Object.assign({},e,{bayi:e.bayi||ownerOf(e)})}));
   rawW.forEach(w=>ops.push({c:'weights',id:w.id,d:w}));
   rawH.forEach(h=>ops.push({c:'heights',id:h.id,d:h}));
-  if(rm){[['weights',rawW],['heights',rawH]].forEach(([c,arr])=>{
+  miles.forEach(m=>ops.push({c:'milestones',id:m.id,d:m}));
+  if(rm){[['weights',rawW],['heights',rawH],['milestones',miles]].forEach(([c,arr])=>{
     const have=new Set(arr.map(x=>x.id));
     Object.keys(SY.tree[c]||{}).forEach(k=>{if(!have.has(k))ops.push({c:c,id:k,d:null})});
   })}
@@ -1579,24 +1691,27 @@ const syncStore={
     try{await syPush([{c:'feeds',id:id,d:null}])}catch(e){if(old){setEntries([...entries,old]);persist()}throw e}
   },
   async saveProfile(p){persist();await syPush([{c:'profiles',id:p.id,d:p}])},
-  async delProfile(id,ids,wids,hids){
+  async delProfile(id,ids,wids,hids,mids){
     const ops=[{c:'profiles',id:id,d:null}];
-    (ids||[]).forEach(x=>ops.push({c:'feeds',id:x,d:null}));(wids||[]).forEach(x=>ops.push({c:'weights',id:x,d:null}));(hids||[]).forEach(x=>ops.push({c:'heights',id:x,d:null}));
+    (ids||[]).forEach(x=>ops.push({c:'feeds',id:x,d:null}));(wids||[]).forEach(x=>ops.push({c:'weights',id:x,d:null}));(hids||[]).forEach(x=>ops.push({c:'heights',id:x,d:null}));(mids||[]).forEach(x=>ops.push({c:'milestones',id:x,d:null}));
     persist();await syPush(ops);
   },
   async saveWeight(w){persist();await syPush([{c:'weights',id:w.id,d:w}])},
   async delWeight(id){persist();await syPush([{c:'weights',id:id,d:null}])},
   async saveHeight(h){persist();await syPush([{c:'heights',id:h.id,d:h}])},
   async delHeight(id){persist();await syPush([{c:'heights',id:id,d:null}])},
+  async saveMile(m){persist();await syPush([{c:'milestones',id:m.id,d:m}])},
+  async delMile(id){persist();await syPush([{c:'milestones',id:id,d:null}])},
   async bulk(){persist();await syPush(syAll(true))}
 };
 const store={};
-['add','del','saveProfile','delProfile','saveWeight','delWeight','saveHeight','delHeight','bulk'].forEach(m=>{store[m]=(...a)=>SY.on?syncStore[m](...a):localStore[m](...a)});
+['add','del','saveProfile','delProfile','saveWeight','delWeight','saveHeight','delHeight','saveMile','delMile','bulk'].forEach(m=>{store[m]=(...a)=>SY.on?syncStore[m](...a):localStore[m](...a)});
 function syRender(){
   const t=SY.tree;
   setProfiles(Object.values(t.profiles||{}));
   setWeights(Object.values(t.weights||{}));
   setHeights(Object.values(t.heights||{}));
+  setMiles(Object.values(t.milestones||{}));
   setEntries(Object.values(t.feeds||{}));
   persist();
 }
@@ -1679,10 +1794,10 @@ function backupNote(){
 (async()=>{
   /* 1. baca localStorage (termasuk kunci lama), 2. gabungkan dengan IndexedDB, 3. baru boleh menulis */
   let le=lsJSON(KEYS.e),lp=lsJSON(KEYS.p),lw=lsJSON(KEYS.w).concat(lsJSON(KEYS.old));
-  let ie=[],ip=[],iw=[],ih=[],lh=lsJSON(KEYS.h);
-  try{const r=await Promise.race([idbGet(),new Promise(res=>setTimeout(()=>res(null),2500))]);if(r){ie=r.e||[];ip=r.p||[];iw=r.w||[];ih=r.h||[]}}catch(e){}
+  let ie=[],ip=[],iw=[],ih=[],lh=lsJSON(KEYS.h),im=[],lm=lsJSON(KEYS.m);
+  try{const r=await Promise.race([idbGet(),new Promise(res=>setTimeout(()=>res(null),2500))]);if(r){ie=r.e||[];ip=r.p||[];iw=r.w||[];ih=r.h||[];im=r.m||[]}}catch(e){}
   const E=mergeById(le,ie),P=mergeById(lp,ip),W=dedupeWeights(canonW(lw.concat(iw))).keep;
-  setEntries(E);setProfiles(P);setWeights(W);setHeights(dedupeWeights(canonH(lh.concat(ih)),hid).keep);
+  setEntries(E);setProfiles(P);setWeights(W);setHeights(dedupeWeights(canonH(lh.concat(ih)),hid).keep);setMiles(mergeById(lm,im));
   booted=true;persist();
   status(backupNote());syBoot();
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}

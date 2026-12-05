@@ -1,6 +1,6 @@
 // Menyimpan tampilan dasar supaya aplikasi tetap terbuka saat sinyal lemah.
 // Data catatan tidak disimpan di sini.
-const CACHE = 'minum-bayi-sheets-v1';
+const CACHE = 'minum-bayi-sheets-v2';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
