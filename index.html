@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catatan Minum Si Kecil</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#d9577a">
+<meta name="theme-color" content="#0b5a49">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Minum Bayi">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbf6f1;--card:#fff;--ink:#3a2e2a;--mute:#8a7b74;--line:#eadfd6;--warn:#d98a14;
 --dbf:#d9577a;--dbf-s:#fbe3ea;--prh:#22968e;--prh-s:#d9f1ee;--suf:#6a5acd;--suf-s:#e6e2fa;
 box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root{--bg:#1d1816;--card:#2a2321;--ink:#f3e9e3;--mute:#a89990;--line:#3c3330;--warn:#f0b84c;
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1816;--card:#2a2321;--ink:#f3e9e3;--mute:#a89990;--line:#3c3330;--warn:#f0b84c;
 --dbf:#f07c9b;--dbf-s:#4a2a35;--prh:#4cc2b9;--prh-s:#1f3d3b;--suf:#9d8ff0;--suf-s:#322e55}}
+:root[data-theme="dark"]{--bg:#1d1816;--card:#2a2321;--ink:#f3e9e3;--mute:#a89990;--line:#3c3330;--warn:#f0b84c;
+--dbf:#f07c9b;--dbf-s:#4a2a35;--prh:#4cc2b9;--prh-s:#1f3d3b;--suf:#9d8ff0;--suf-s:#322e55}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.45}
@@ -124,7 +126,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--suf);outline-of
 @media print{body>*:not(#docrep){display:none!important}#docrep{position:static;overflow:visible;padding:0}#docrep .bar,#docrep #docmsg{display:none}}
 
 .tabs{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(60,40,30,.06)}
-.seg{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:transparent;padding:0;border-radius:0}
+.seg{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:transparent;padding:0;border-radius:0}
 .seg button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:.72rem;font-weight:800;border-radius:12px}
 .seg button .ic{font-size:1.3rem;line-height:1.1}
 .seg button[aria-pressed="true"]{background:var(--dbf-s);color:var(--dbf)}
@@ -132,7 +134,7 @@ main{padding-bottom:120px}
 .snack{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 .hmeta{font-size:.72rem;color:var(--mute);font-weight:700;line-height:1.2;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hmeta:empty{display:none}
 .srow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:.92rem}.srow:first-of-type{border-top:0}.srow b{text-align:right}
-#ckind,#rkind{flex-wrap:nowrap;gap:6px}#ckind .chip,#rkind .chip{flex:1;padding:9px 2px;text-align:center;font-size:.88rem;white-space:nowrap}
+#ckind,#rkind,#shsub{flex-wrap:nowrap;gap:6px}#shsub{margin-bottom:12px}#ckind .chip,#rkind .chip,#shsub .chip{flex:1;padding:9px 2px;text-align:center;font-size:.88rem;white-space:nowrap}
 .hero{position:sticky;top:6px;z-index:30;box-shadow:0 8px 0 0 var(--bg)}
 .hero::before{content:"";position:absolute;left:0;right:0;top:-6px;height:6px;background:var(--bg)}
 .hero .hmrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -179,6 +181,109 @@ main{padding-bottom:120px}
 .card.tipc h2{color:var(--dbf)}
 .agetag{font-size:.74rem;font-weight:800;color:var(--mute);margin:-4px 0 8px}
 .prevlink{cursor:pointer}.ms{cursor:pointer}
+
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal .ch{font-size:.72rem;color:var(--mute);padding:4px 0}
+.cal .cd{border:0;background:var(--line);color:var(--ink);border-radius:10px;min-height:42px;font:inherit;font-weight:700;cursor:pointer}.cal .cd.td{outline:2px solid var(--ink)}.cal .cd.pk{background:var(--prh);color:#fff}
+table.mt{width:100%;border-collapse:collapse;font-size:.9rem}table.mt td{padding:8px 4px;border-top:1px solid var(--line)}
+#cvbody input[type=number],#linginput input[type=number]{width:100%;margin-top:12px;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+
+.hero .gear{z-index:3;position:absolute;top:4px;right:6px;border:0;background:transparent;font-size:1.15rem;line-height:1;padding:6px;border-radius:10px;cursor:pointer;min-width:36px;min-height:36px}
+.hero .lbl{padding-right:34px}
+.seg button{position:relative}.pdot{position:absolute;top:2px;right:calc(50% - 22px);width:9px;height:9px;border-radius:50%;background:var(--dbf)}
+input[type=time]{width:100%;margin-top:12px;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+#skind{flex-wrap:nowrap;gap:6px;margin-bottom:12px}#skind .chip{flex:1;text-align:center}
+.imh{display:flex;align-items:center;gap:10px;padding:4px 2px 4px}
+.imc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:2px 12px;margin:0 0 10px}
+.imgh{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:9px 0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:44px}
+.imc>.imgh:first-child{border-top:0}
+.imgh b{font-size:.92rem}.imgh .gd{color:var(--mute);font-size:.76rem;flex:1}.imgh .st{font-size:.7rem;font-weight:800;border-radius:999px;padding:2px 9px}
+.imr{display:flex;align-items:center;gap:10px;padding:3px 0 3px 4px;min-height:40px}
+.imb{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid #cdbfae;display:grid;place-items:center;color:transparent;font-weight:800;font-size:.85rem;cursor:pointer;background:none;padding:0}
+.imr.on .imb{background:var(--prh);border-color:var(--prh);color:#fff}
+.imr .nm{flex:1;min-width:0;font-size:.9rem;line-height:1.25}.imr.on .nm{color:var(--mute)}
+.imr .dt{flex:none;font-size:.74rem;color:var(--mute)}
+.imr input[type=date]{width:auto;margin:0;padding:4px 6px;font-size:.78rem;border-radius:8px}
+.imx{background:none;border:0;font-size:1rem;padding:6px;cursor:pointer;min-width:36px;min-height:36px}
+.imrx{margin:0 0 4px 42px;font-size:.78rem;color:var(--mute)}.imrx input{margin:0;padding:6px 8px;font-size:.82rem}
+.mute2{color:var(--mute);font-size:.8rem}
+.jr{padding:10px 0;border-top:1px solid var(--line)}.jr:first-of-type{border-top:0}
+.jt{display:flex;gap:8px;align-items:flex-start}.jt>i{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none}
+.jb{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}.jb .chip{min-height:40px;font-size:.82rem;padding:6px 12px}
+.cal .cd{position:relative;padding-bottom:8px}.cal .cd .dots{position:absolute;left:0;right:0;bottom:4px;display:flex;gap:2px;justify-content:center;height:5px}.cal .cd .dots i{width:5px;height:5px;border-radius:50%;display:block}
+body.on-profil .hero{position:relative;top:auto;box-shadow:none;border-radius:16px 16px 0 0;margin:0}
+body.on-profil .hero::before{display:none}
+body.on-profil #proflist .pl{border-radius:0 0 16px 16px;margin-top:0;border-top-color:transparent}
+
+#babybar{display:none!important}
+body.slim .hero{position:relative;top:auto;box-shadow:none;padding:6px 12px;margin-bottom:8px}
+body.slim .hero::before{display:none}
+body.slim .hero .bar,body.slim .hero .hfoot,body.slim .hero .cap{display:none}
+body.slim .hero .big{font-size:1.05rem}
+body.slim .hero .lbl{font-size:.68rem}
+#shsub{display:flex;flex-wrap:nowrap;gap:6px}#shsub .chip{flex:1;min-width:0;padding:8px 2px;font-size:.84rem;min-height:44px;text-align:center}
+.pdot{width:auto!important;min-width:17px;height:17px!important;padding:0 4px;box-sizing:border-box;color:#fff;font-size:.66rem;font-weight:800;line-height:17px;text-align:center;right:calc(50% - 30px)!important;top:0!important}
+.lk{display:flex;gap:6px;margin:0 0 8px}.lk .chip{flex:1;min-height:44px}
+.imall{margin-left:auto;font-size:.76rem}
+.pl{padding:4px 8px}
+.prow{display:flex;align-items:center;border-top:1px solid var(--line)}.prow:first-child{border-top:0}
+.ppick{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;font:inherit;color:inherit;text-align:left;padding:10px 4px;min-height:52px;cursor:pointer}
+.ppick .rd{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #cdbfae;box-sizing:border-box}
+.prow.on .rd{border:7px solid var(--prh)}
+.ppick .pn{min-width:0}.ppick b{display:block;font-size:1rem;overflow-wrap:anywhere}.ppick small{color:var(--mute);font-weight:600;font-size:.8rem}
+.pedit{flex:none;width:44px;height:44px;border:0;background:none;font-size:1.05rem;cursor:pointer;border-radius:10px}
+
+body{--hero:#0b5a49;--hacc:#d4f06a}
+body[data-jk="L"]{--hero:#0d4a78;--hacc:#bfe6ff}
+body[data-jk="P"]{--hero:#8a1f54;--hacc:#ffd0e4}
+.hero{background:var(--hero);color:#fff;border-radius:24px;padding:12px 16px 14px;transition:background .3s}
+.hero .htop{display:flex;align-items:center;gap:10px;padding-right:40px}
+.hav{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:1.35rem;flex:none}
+.hhi{font-size:.72rem;color:var(--hacc);line-height:1.1}
+.bsel{background:none;border:0;color:#fff;font:inherit;font-weight:800;font-size:1.05rem;padding:2px 0;min-height:30px;display:flex;align-items:center;gap:6px;cursor:default;text-align:left;pointer-events:none}
+.bsel .car{display:none;color:var(--hacc);font-size:.8rem}
+body.on-profil .bsel{pointer-events:auto;cursor:pointer}body.on-profil .bsel .car{display:inline}
+.hero .lbl{color:var(--hacc);opacity:1;padding-right:0;margin-top:10px}
+.hero .bar{background:rgba(255,255,255,.22)}.hero .bar i{background:var(--hacc)}
+.hero .gear{top:10px;right:10px}
+.hact,.hpanel{display:none}
+body.on-profil .hero{padding:14px 16px 16px}
+body.on-profil .hero .lbl,body.on-profil .hero .hrow,body.on-profil .hero .hfoot{text-align:center;justify-content:center}
+body.on-profil .hero .big{font-size:2rem}
+body.on-profil .hero .hfoot{flex-direction:column;align-items:center}
+body.on-profil .hero .hfoot .today{margin:2px 0 0}
+body.on-profil .hact{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.pill{border:0;border-radius:999px;background:var(--hacc);color:var(--hero);font:inherit;font-weight:800;padding:0 22px;min-height:44px;cursor:pointer}
+body.on-profil .hpanel{display:block;background:rgba(255,255,255,.12);border-radius:18px;padding:12px;margin-top:14px}
+.hpanel .ptt{font-size:.85rem;font-weight:700;margin-bottom:8px}
+.pchips{display:flex;flex-wrap:wrap;gap:8px}
+.pchip{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:999px;font:inherit;font-weight:700;font-size:.8rem;padding:0 14px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center}
+.pchip.fill{background:var(--hacc);color:var(--hero);border-color:var(--hacc)}.pchip.dk{background:rgba(0,0,0,.28);border-color:transparent}
+.pchip.st{cursor:default}
+.hero{position:sticky;top:6px;z-index:30}body.on-profil .hero,body.slim .hero{position:sticky;top:6px;box-shadow:0 8px 0 0 var(--bg)}body.on-profil .hero::before,body.slim .hero::before{display:block}
+body.on-profil .hero{margin:0 0 12px;border-radius:24px}body.on-profil .hpanel{margin-top:10px;padding:10px 12px}body.on-profil .hero .big{font-size:1.7rem}
+.bmenu{position:absolute;left:12px;right:12px;top:58px;z-index:50;background:var(--card);color:var(--ink);border-radius:18px;padding:4px 10px 8px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.bmenu .prow{border-top:1px solid var(--line)}.bmenu .prow:first-child{border-top:0}
+.bmenu .ppick .rd{border-color:#cdbfae}.bmenu .prow.on .rd{border:7px solid var(--hero)}
+.bmenu .add{width:100%;margin-top:6px;min-height:46px;border-radius:12px;border:2px dashed var(--line);background:none;color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+body.slim .hero .hhi,body.slim .hero .lbl{display:none}
+body.slim .hero{padding:8px 14px;border-radius:20px}
+body.slim .hero .hav{width:32px;height:32px;font-size:1.1rem}
+body.slim .hero .hrow{margin-top:2px}
+.qa{display:none}body.on-profil .qa{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 6px}
+.qa button{background:none;border:0;font:inherit;font-weight:700;font-size:.78rem;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-height:44px}
+.qa i{font-style:normal;width:52px;height:52px;border-radius:50%;border:2px solid;display:grid;place-items:center;font-size:1.3rem}
+#pfadd{display:none!important}
+.tabs{background:var(--hero)!important;border-top:0!important;border-radius:22px 22px 0 0}
+.seg button{color:rgba(255,255,255,.72)}
+.seg button[aria-pressed="true"]{background:rgba(255,255,255,.16)!important;color:var(--hacc)!important}
+body.on-profil .hero{padding:10px 14px 12px}
+body.on-profil .hero .lbl{margin-top:4px}
+body.on-profil .hero .big{font-size:1.5rem}
+body.on-profil .hero .bar,body.on-profil .hero .hfoot{display:none}
+body.on-profil .hero .cap{font-size:.78rem}
+body.on-profil .hpanel{margin-top:8px;padding:8px 10px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+body.on-profil .hpanel .ptt{margin:0;font-size:.78rem}
+body.on-profil .pchip{min-height:30px;font-size:.74rem;padding:0 10px}
 </style>
 </head>
 <body>
@@ -188,19 +293,22 @@ main{padding-bottom:120px}
 <div id="app">
   <p class="sub hide" id="nohint" style="margin:0 0 10px">Belum ada profil bayi. <button type="button" class="link" id="gotoprof">Buat profil</button></p>
   <div class="chips hide" id="babybar" style="margin-bottom:12px"></div>
-<section class="hero" aria-live="polite">
+<section class="hero" aria-live="polite" id="hero">
+<div class="htop"><span class="hav" id="hav" aria-hidden="true">👶</span><div class="hwho"><div class="hhi">Halo,</div><button type="button" class="bsel" id="bsel" aria-haspopup="true" aria-expanded="false"><span id="bname">Bayi</span><span class="car" aria-hidden="true">▾</span></button></div>
+<button type="button" class="gear" id="gear" aria-label="Pengaturan">⚙️</button></div>
 <div class="lbl" id="herolbl">Sejak minum terakhir</div>
 <div class="hrow"><div class="big" id="elapsed">Belum ada catatan</div><div class="cap" id="cap"></div></div>
 <div class="bar"><i id="fill"></i></div>
 <div class="hfoot"><div class="hint" id="hint"></div><div class="today" id="todayline"></div></div>
+<div class="hpanel"><div class="ptt" id="pdesc"></div><div class="pchips" id="pchips"></div></div>
+<div class="bmenu hide" id="bmenu" role="menu"></div>
 </section>
 <div class="tabs" id="tabs">
 <div class="seg">
-  <button type="button" id="tab-profil" aria-pressed="false"><span class="ic">👶</span>Profil</button>
+  <button type="button" id="tab-profil" aria-pressed="false"><span class="ic">👶</span>Profil<i id="pdot" class="pdot hide"></i></button>
   <button type="button" id="tab-catat" aria-pressed="true"><span class="ic">✏️</span>Catat</button>
   <button type="button" id="tab-riwayat" aria-pressed="false"><span class="ic">🕘</span>Riwayat</button>
-  <button type="button" id="tab-tonggak" aria-pressed="false"><span class="ic">🌱</span>Tonggak</button>
-  <button type="button" id="tab-bagikan" aria-pressed="false"><span class="ic">📤</span>Bagikan</button>
+  <button type="button" id="tab-sehat" aria-pressed="false"><span class="ic">🩺</span>Sehat</button>
 </div>
 </div>
 
@@ -264,6 +372,18 @@ main{padding-bottom:120px}
         <div class="toast" id="hmsg"></div>
       </div>
     </div>
+    <div id="linginput" class="hide">
+      <div class="lk" id="lkc"><button type="button" class="chip" data-lk="lila">LiLA</button><button type="button" class="chip" data-lk="kepala">Lingkar kepala</button></div>
+      <div class="card" id="lc-lila"><h2>Catat lingkar lengan atas (LiLA)</h2>
+        <input id="cv-lila" type="number" inputmode="decimal" step="0.1" min="5" max="25" placeholder="Misalnya 13,5" aria-label="LiLA dalam cm">
+        <input type="date" id="cd-lila" aria-label="Tanggal ukur LiLA">
+        <button type="button" class="save" data-cvs="lila" style="margin-top:12px">Simpan LiLA</button></div>
+      <div class="card" id="lc-kepala"><h2>Catat lingkar kepala</h2>
+        <input id="cv-kepala" type="number" inputmode="decimal" step="0.1" min="25" max="60" placeholder="Misalnya 40,5" aria-label="Lingkar kepala dalam cm">
+        <input type="date" id="cd-kepala" aria-label="Tanggal ukur lingkar kepala">
+        <button type="button" class="save" data-cvs="kepala" style="margin-top:12px">Simpan lingkar kepala</button></div>
+      <p class="sub" style="text-align:center" id="lingmsg" role="status"></p>
+    </div>
   </section>
 
   <section id="p-riwayat" class="hide">
@@ -300,10 +420,6 @@ main{padding-bottom:120px}
       </div>
     </div>
     </div>
-    <div id="rsum" class="hide">
-      <div class="card hide" id="alertcard"><h2>Perlu diperhatikan</h2><div id="alertlist"></div><p class="sub" style="margin:8px 0 0">Panduan umum, bukan diagnosis. Kalau ragu, tanyakan ke dokter atau bidan.</p></div>
-    <div class="card hide" id="sumcard"><h2>Rangkuman</h2><div id="sumbody"></div></div>
-    </div>
     <div class="card hide" id="wnone">
       <h2>Pilih profil dulu</h2>
       <p class="sub" style="margin:0 0 10px">Berat badan dicatat untuk tiap bayi. Buat profil di tab Profil.</p>
@@ -319,8 +435,9 @@ main{padding-bottom:120px}
       </div>
       <div class="card">
         <h2>Grafik berat badan</h2>
+        <div class="chips" id="wmode" style="margin-bottom:10px"></div>
         <div class="chips" id="wchips" style="margin-bottom:10px"></div>
-        <div id="wchart"></div>
+        <div id="wchart"></div><div id="kmsbox" class="hide"></div>
         <p class="sub" id="wcap" style="text-align:center">Sentuh titik untuk melihat angkanya.</p>
         <div class="chips" id="wrefchip" style="justify-content:center;margin-top:8px"></div>
         <p class="sub" id="wrefnote"></p>
@@ -354,21 +471,33 @@ main{padding-bottom:120px}
       <button type="button" class="ghost" id="remind" style="margin-top:0">Tambah ke Google Kalender</button>
       <div class="toast" id="remindmsg"></div>
     </div>
+    <div id="cview" class="hide"><div id="cvbody"></div></div>
   </section>
-  <section id="p-tonggak" class="hide"><div id="tgbody"></div></section>
+  <section id="p-sehat" class="hide">
+    <div class="chips" id="shsub"></div>
+    <div id="shbody"></div>
+    <div id="tgbody" class="hide"></div>
+  </section>
 
   <section id="p-bagikan" class="hide">
-    <div class="card">
-      <h2>Laporan untuk WhatsApp</h2>
-      <div class="chips" id="repkind" style="margin-bottom:12px"></div>
-      <div class="chips" id="repchips"></div>
-      <input type="date" id="repdate" class="hide" aria-label="Tanggal laporan">
-      <textarea class="rep" id="reptext" aria-label="Isi laporan, bisa diedit"></textarea>
-      <label class="fld" for="repnum">Nomor WhatsApp tujuan (opsional)</label>
-      <input type="tel" id="repnum" inputmode="tel" placeholder="Misalnya 0812xxxxxxx">
-      <p class="sub">Kosongkan nomor untuk memilih penerima sendiri di WhatsApp.</p>
-      <div class="two"><button type="button" class="save" id="repcopy">Salin teks</button><button type="button" class="save wa" id="repwa">Kirim ke WhatsApp</button></div>
-      <div class="toast" id="repmsg"></div>
+    <div class="row2" style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><button type="button" class="ghost" id="atback" style="margin:0;width:auto;padding:8px 14px">‹ Kembali</button><h2 style="margin:0">Pengaturan</h2></div>
+    <div class="chips" id="skind"></div>
+    <div id="s-cad">
+    <div class="card" id="sycard">
+      <h2>Sinkron antar HP</h2>
+      <p class="sub" style="margin:0 0 10px">Hubungkan HP ini dengan HP pasangan atau pengasuh supaya catatan selalu sama. Data disimpan di Google Sheets milikmu. Panduannya ada di file PANDUAN-SHEETS.</p>
+      <div id="syoff">
+        <label class="fld" for="syurl" style="margin-top:0">Alamat Web app Apps Script (berakhiran /exec)</label>
+        <input type="url" id="syurl" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+        <label class="fld" for="sykode">Kode keluarga</label>
+        <input type="text" id="sykode" autocomplete="off" placeholder="Sama dengan KODE di skrip">
+        <button type="button" class="save" id="syconnect" style="margin-top:12px">Sambungkan</button>
+      </div>
+      <div id="syon" class="hide">
+        <p class="sub" style="margin:0 0 8px;color:var(--ink)"><b>Tersambung.</b> Kode keluarga: <b id="sykshow"></b></p>
+        <div class="two"><button type="button" class="save" id="sycopy">Kirim link undangan</button><button type="button" class="ghost" id="syoffbtn" style="margin-top:0">Putuskan</button></div>
+      </div>
+      <div class="toast" id="symsg"></div>
     </div>
     <div class="card">
       <h2>Unduh data</h2>
@@ -385,14 +514,36 @@ main{padding-bottom:120px}
       <input type="file" id="bkfile" accept=".xlsx,.csv,.txt,.json,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hide" aria-label="Pilih file data">
       <div class="toast" id="bkmsg"></div>
     </div>
+    </div>
+    <div id="s-bag" class="hide">
+    <div class="card">
+      <h2>Laporan untuk WhatsApp</h2>
+      <div class="chips" id="repkind" style="margin-bottom:12px"></div>
+      <div class="chips" id="repchips"></div>
+      <input type="date" id="repdate" class="hide" aria-label="Tanggal laporan">
+      <textarea class="rep" id="reptext" aria-label="Isi laporan, bisa diedit"></textarea>
+      <label class="fld" for="repnum">Nomor WhatsApp tujuan (opsional)</label>
+      <input type="tel" id="repnum" inputmode="tel" placeholder="Misalnya 0812xxxxxxx">
+      <p class="sub">Kosongkan nomor untuk memilih penerima sendiri di WhatsApp.</p>
+      <div class="two"><button type="button" class="save" id="repcopy">Salin teks</button><button type="button" class="save wa" id="repwa">Kirim ke WhatsApp</button></div>
+      <div class="toast" id="repmsg"></div>
+    </div>
     <div class="card">
       <h2>Laporan untuk dokter</h2>
       <p class="sub" style="margin:0 0 10px">Ringkasan satu halaman: grafik berat dan tinggi, riwayat ukur, dan rata-rata minum. Bisa dicetak atau disimpan sebagai PDF.</p>
       <button type="button" class="save" id="docbtn">Buat laporan</button>
     </div>
+    </div>
   </section>
   <section id="p-profil" class="hide">
-    <div id="proflist"></div>
+    <div id="proflist" class="hide"></div>
+    <div class="card qa" id="qa"><button type="button" data-qa="riw"><i style="border-color:#d9577a">🕘</i>Riwayat</button><button type="button" data-qa="imun"><i style="border-color:#4b8fd8">💉</i>Imunisasi</button><button type="button" data-qa="jad"><i style="border-color:#d98a14">📅</i>Jadwal</button><button type="button" data-qa="ton"><i style="border-color:#22968e">🌱</i>Tonggak</button></div>
+
+    <div id="rsum">
+      <div class="card hide" id="jrem"><h2>Pengingat jadwal</h2><div id="jremlist"></div><button type="button" class="ghost" id="jrgo" style="margin-top:8px">Buka Jadwal</button></div>
+      <div class="card hide" id="alertcard"><h2>Perlu diperhatikan</h2><div id="alertlist"></div><p class="sub" style="margin:8px 0 0">Panduan umum, bukan diagnosis. Kalau ragu, tanyakan ke dokter atau bidan.</p></div>
+    <div class="card hide" id="sumcard"><h2>Rangkuman</h2><div id="sumbody"></div></div>
+    </div>
     <button type="button" class="ghost" id="pfadd" style="margin-top:0">+ Tambah profil bayi</button>
     <div class="card hide" id="pfform" style="margin-top:12px">
       <h2 id="pftitle">Profil baru</h2>
@@ -411,22 +562,6 @@ main{padding-bottom:120px}
       <div class="two"><button type="button" class="save" id="pfsave">Simpan</button><button type="button" class="ghost" id="pfcancel" style="margin-top:0">Batal</button></div>
       <button type="button" class="ghost" id="pfdel">Hapus profil</button>
       <div class="toast" id="pfmsg"></div>
-    </div>
-      <div class="card" id="sycard">
-      <h2>Sinkron antar HP</h2>
-      <p class="sub" style="margin:0 0 10px">Hubungkan HP ini dengan HP pasangan atau pengasuh supaya catatan selalu sama. Data disimpan di Google Sheets milikmu. Panduannya ada di file PANDUAN-SHEETS.</p>
-      <div id="syoff">
-        <label class="fld" for="syurl" style="margin-top:0">Alamat Web app Apps Script (berakhiran /exec)</label>
-        <input type="url" id="syurl" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
-        <label class="fld" for="sykode">Kode keluarga</label>
-        <input type="text" id="sykode" autocomplete="off" placeholder="Sama dengan KODE di skrip">
-        <button type="button" class="save" id="syconnect" style="margin-top:12px">Sambungkan</button>
-      </div>
-      <div id="syon" class="hide">
-        <p class="sub" style="margin:0 0 8px;color:var(--ink)"><b>Tersambung.</b> Kode keluarga: <b id="sykshow"></b></p>
-        <div class="two"><button type="button" class="save" id="sycopy">Kirim link undangan</button><button type="button" class="ghost" id="syoffbtn" style="margin-top:0">Putuskan</button></div>
-      </div>
-      <div class="toast" id="symsg"></div>
     </div>
   </section>
   <p class="sub" id="sync" style="text-align:center"></p>
@@ -459,7 +594,7 @@ function status(m){$('sync').textContent=m}
 function sumMl(a){return a.reduce((s,e)=>s+(e.ml||0),0)}
 
 function noon(ms){const d=new Date(ms);d.setHours(12,0,0,0);return d.getTime()}
-let entries=[],sel=null,off=0,custom=false,profiles=[],activeId=null,editId=null,rwDay=noon(Date.now()),weights=[],wRange=0,repKind=0,rwView=0,dRange=7,wRef=true,heights=[],rawH=[],gKind=0,cKind=0,miles=[],msSel=-1,rKind=0,hRange=0,hRef=true,pfJk='';
+let entries=[],sel=null,off=0,custom=false,profiles=[],activeId=null,editId=null,rwDay=noon(Date.now()),weights=[],wRange=0,repKind=0,rwView=0,dRange=7,wRef=true,heights=[],rawH=[],gKind=0,cKind=0,miles=[],msSel=-1,notes=[],pdAl=0,pdJ=0,shSub='imun',sKind=0,lastTab='catat',wMode='who',kSel=-1,mpSel='',rKind=0,hRange=0,hRef=true,pfJk='';
 function setEntries(a){entries=[...a].sort((x,y)=>y.t-x.t);renderAll()}
 function setProfiles(a){
   profiles=[...a].sort((x,y)=>(x.dibuat||0)-(y.dibuat||0));
@@ -488,7 +623,7 @@ function umur(l){
 /* ---------- tampilan ---------- */
 function renderHero(){
   const E=mine(),e=E[0],a=active();
-  {const b=a?bbNow(a):null,h=a?tbNow(a):0;$('herolbl').textContent=a?'Sejak minum terakhir ('+[a.nama,b?kg(b.kg):'',h?cm(h):''].filter(Boolean).join('; ')+')':'Sejak minum terakhir'}
+  $('herolbl').textContent='Sejak minum terakhir';
   const today=E.filter(x=>dayKey(x.t)===dayKey(Date.now()));
   $('todayline').textContent=today.length?'Hari ini: '+today.length+'x'+(sumMl(today)?', '+sumMl(today)+' ml':''):'Belum ada hari ini';
   const fill=$('fill');fill.className='';fill.style.width='0';
@@ -535,14 +670,14 @@ function renderBabyBar(){
   });
 }
 function renderProfiles(){
-  const el=$('proflist');
-  if(!profiles.length){el.innerHTML='<div class="empty">Belum ada profil bayi. Tambahkan profil pertama di bawah.</div>';return}
-  el.innerHTML=profiles.map(p=>{
-    const on=p.id===activeId;
-    return '<div class="card pf'+(on?' on':'')+'"><div class="top"><span class="ic" style="background:var(--dbf-s)">👶</span><div class="nm"><b>'+esc(p.nama)+'</b><small>'+esc(umur(p.lahir))+(p.jk?', '+(p.jk==='L'?'laki-laki':'perempuan'):'')+'</small></div>'+(on?'<span class="badge">Aktif</span>':'')+'</div>'
-      +'<p class="meta">'+bbTxt(p)+'<br>'+(tbNow(p)?'Tinggi badan: '+cm(tbNow(p)):'<small>Tinggi badan belum diisi</small>')+'</p>'
-      +'<div class="acts">'+(on?'':'<button type="button" data-pick="'+esc(p.id)+'">Pilih</button>')+'<button type="button" data-edit="'+esc(p.id)+'">Ubah</button></div></div>';
-  }).join('');
+  const a=active();
+  document.body.dataset.jk=a&&a.jk?a.jk:'';
+  $('hav').textContent=a?(a.jk==='L'?'👦':a.jk==='P'?'👧':'👶'):'👶';
+  $('bname').textContent=a?a.nama:'Belum ada bayi';
+  const bb=a?bbNow(a):null,tb=a?tbNow(a):0;
+  $('pdesc').textContent=a?umur(a.lahir)+(a.jk?', '+(a.jk==='L'?'laki-laki':'perempuan'):''):'Tambahkan profil bayi pertama';
+  $('pchips').innerHTML=(a?'<span class="pchip st">'+(bb?'Berat '+kg(bb.kg):'Berat belum diisi')+'</span><span class="pchip st">'+(tb?'Tinggi '+cm(tb):'Tinggi belum diisi')+'</span>':'')+(a?'':'<button type="button" class="pchip dk" data-addbaby="1">＋ Tambah bayi</button>');
+  $('bmenu').innerHTML=profiles.map(p=>{const on=p.id===activeId;return '<div class="prow'+(on?' on':'')+'"><button type="button" class="ppick" role="menuitemradio" aria-checked="'+on+'" data-pick="'+esc(p.id)+'"><span class="rd"></span><span class="pn"><b>'+esc(p.jk==='L'?'👦 ':p.jk==='P'?'👧 ':'')+esc(p.nama)+'</b><small>'+esc(umur(p.lahir))+'</small></span></button><button type="button" class="pedit" data-edit="'+esc(p.id)+'" aria-label="Ubah '+esc(p.nama)+'">✏️</button></div>'}).join('')+'<button type="button" class="add" data-addbaby="1">＋ Tambah profil bayi</button>';
 }
 /* ---------- tonggak perkembangan (acuan CDC "Learn the Signs. Act Early", revisi 2022) ---------- */
 const MS=[{"l":"2 bln","f":"2 bulan","mo":2,"d":[["Tenang saat diajak bicara atau digendong","Menatap wajah Ibu/Ayah","Tampak senang saat Ibu/Ayah mendekat","Tersenyum saat diajak bicara atau tersenyum padanya"],["Mengeluarkan suara selain menangis","Terkejut atau bereaksi pada suara keras"],["Mengikuti gerakan orang dengan matanya","Menatap mainan selama beberapa detik"],["Mengangkat kepala saat tengkurap","Menggerakkan kedua tangan dan kedua kaki","Membuka telapak tangan sebentar"]],"t":["Tanggapi suaranya dengan hangat, ajak bicara dan bacakan buku.","Peluk dan gendong sesering mungkin. Buat rutinitas harian yang tenang.","Waktu tengkurap sebentar dengan mainan sejajar matanya, selalu diawasi."]},{"l":"4 bln","f":"4 bulan","mo":4,"d":[["Tersenyum sendiri untuk menarik perhatian","Terkekeh saat diajak bercanda","Menatap, bergerak, atau bersuara agar Ibu/Ayah memperhatikan"],["Mengeluarkan suara \"oooo\" atau \"aahh\"","Membalas bila diajak bicara","Menoleh ke arah suara Ibu/Ayah"],["Membuka mulut saat melihat payudara atau botol ketika lapar","Menatap tangannya sendiri dengan penuh minat"],["Kepala tegak saat digendong","Menggenggam mainan yang diletakkan di tangannya","Mengayunkan tangan ke arah mainan","Memasukkan tangan ke mulut","Menumpu badan pada siku saat tengkurap"]],"t":["Beri kesempatan menjangkau dan menendang dengan aman.","Pilih mainan yang mudah digenggam, biarkan ia memegang benda yang aman.","Kurangi waktu di ayunan atau kursi bayi. Biarkan ia bebas bergerak."]},{"l":"6 bln","f":"6 bulan","mo":6,"d":[["Mengenali orang yang dikenal","Senang melihat dirinya di cermin","Tertawa"],["Bergantian bersuara dengan Ibu/Ayah","Meniup gelembung dengan bibir","Memekik riang"],["Memasukkan benda ke mulut untuk menjelajah","Meraih mainan yang diinginkan","Menutup bibir tanda menolak makanan"],["Berguling dari tengkurap ke telentang","Menumpu badan dengan tangan lurus saat tengkurap","Bertumpu pada tangan saat duduk"]],"t":["Main balas-balasan suara. Kalau ia bersuara, tirukan lalu tunggu ia membalas.","Tunjuk dan sebut nama benda di sekitarnya.","Letakkan mainan agak jauh agar ia berusaha berguling mendekat."]},{"l":"9 bln","f":"9 bulan","mo":9,"d":[["Malu atau takut pada orang asing","Menunjukkan beberapa ekspresi wajah, seperti senang, sedih, marah","Menoleh saat namanya dipanggil","Bereaksi saat Ibu/Ayah pergi, misalnya melihat atau merengek","Tertawa saat main cilukba"],["Mengulang suku kata, seperti \"mamama\" atau \"bababa\"","Mengangkat tangan minta digendong"],["Mencari benda yang dijatuhkan","Memukulkan dua benda satu sama lain"],["Duduk sendiri tanpa ditopang","Memindahkan benda dari satu tangan ke tangan lain","Menyapu makanan ke arahnya dengan jari"]],"t":["Ulangi celotehnya dengan kata yang benar, misalnya \"ma-ma, mama\".","Main cilukba dan petak umpet. Ajari melambaikan tangan \"dadah\".","Biarkan ia mencoba makan sendiri. Kalau pergi, pamit singkat dan tenang."]},{"l":"1 th","f":"1 tahun","mo":12,"d":[["Bermain tepuk tangan atau permainan sederhana lain"],["Melambaikan tangan \"dadah\"","Memanggil Ibu/Ayah dengan \"mama\", \"papa\", atau nama khusus","Mengerti arti kata \"tidak\""],["Memasukkan benda ke dalam wadah","Mencari benda yang disembunyikan di bawah kain"],["Berdiri sambil berpegangan","Berjalan sambil berpegangan pada perabot","Minum dari cangkir yang dipegangkan","Mengambil benda kecil dengan jempol dan jari"]],"t":["Puji perilaku baik. Sebut nama benda yang ia tunjuk.","Amankan rumah: tutup stopkontak, jauhkan benda kecil dan tajam.","Kenalkan tekstur makanan yang beragam. Beri air atau susu di cangkir."]},{"l":"15 bln","f":"15 bulan","mo":15,"d":[["Meniru permainan anak lain","Menunjukkan benda yang disukainya pada Ibu/Ayah","Bertepuk tangan saat senang","Memeluk boneka atau mainan","Menunjukkan sayang pada orang yang dekat"],["Mengucap satu atau dua kata selain \"mama\" dan \"papa\"","Menoleh ke benda yang disebutkan namanya","Mengerti perintah yang disertai isyarat","Menunjuk untuk meminta sesuatu atau minta tolong"],["Memakai benda sehari-hari dengan benar, seperti telepon, cangkir, buku","Menumpuk minimal dua benda kecil"],["Melangkah beberapa langkah sendiri","Makan beberapa makanan dengan jarinya"]],"t":["Tambahkan kata-kata dari apa yang ia ucapkan. Contoh: ia bilang \"air\", Ibu jawab \"mau air minum?\".","Libatkan dalam kegiatan harian, misalnya memasukkan mainan ke keranjang.","Latih memakai cangkir dan sendok. Jaga rutinitas tidur. Rewel itu wajar."]},{"l":"18 bln","f":"18 bulan","mo":18,"d":[["Menjauh tapi memeriksa Ibu/Ayah masih dekat","Menunjuk untuk memperlihatkan hal menarik","Mengulurkan tangan untuk dicuci","Melihat halaman buku bersama Ibu/Ayah","Membantu berpakaian dengan memasukkan tangan atau kaki"],["Mengucap tiga kata atau lebih selain \"mama\" dan \"papa\"","Menuruti perintah satu langkah tanpa isyarat"],["Meniru pekerjaan rumah, misalnya menyapu","Bermain sederhana dengan mainan, seperti mendorong mobil-mobilan"],["Berjalan tanpa berpegangan","Mencoret-coret","Minum dari cangkir terbuka, kadang tumpah","Makan dengan jari dan mulai mencoba sendok","Naik turun perabot sendiri"]],"t":["Puji perilaku baik. Beri pilihan sederhana, misalnya \"mau baju merah atau biru?\".","Dorong main pura-pura, seperti menyuapi boneka.","Belum perlu latihan toilet. Biasanya baru siap sekitar usia 2 sampai 3 tahun."]},{"l":"2 th","f":"2 tahun","mo":24,"d":[["Peduli saat orang lain terluka atau sedih","Melihat wajah Ibu/Ayah untuk memahami situasi baru"],["Menunjuk gambar di buku saat disebutkan namanya","Memakai kalimat dua kata, seperti \"mau susu\"","Menunjuk sedikitnya dua bagian tubuh saat diminta","Memakai isyarat selain melambai dan menunjuk"],["Mencoba tombol, sakelar, atau kenop pada mainan","Bermain dengan lebih dari satu mainan sekaligus","Memegang sesuatu dengan satu tangan sambil tangan lain bekerja, misalnya membuka tutup"],["Menendang bola","Berlari","Menaiki beberapa anak tangga dengan atau tanpa bantuan","Makan dengan sendok"]],"t":["Bantu ia melafalkan bunyi kata. Ajak bermain bersama anak lain dan ajarkan berbagi.","Libatkan saat waktu makan. Main bola atau permainan gerak sederhana.","Sediakan kertas dan krayon untuk mencoret."]}];
@@ -550,7 +685,7 @@ const MSDOM=[['Sosial & emosi','#d9577a'],['Bahasa & suara','#6a5acd'],['Berpiki
 function setMiles(a){miles=(a||[]).filter(x=>x&&typeof x.id==='string'&&typeof x.bayi==='string'&&typeof x.key==='string');renderAll()}
 function mid(b,k){return 'm_'+b+'_'+k}
 function msKey(mo,di,j){return mo+'.'+di+'.'+j}
-function msValid(k){const p=String(k).split('.').map(Number),A=MS.find(x=>x.mo===p[0]);return !!(A&&A.d[p[1]]&&p[2]>=0&&p[2]<A.d[p[1]].length&&p.length===3)}
+function msValid(k){if(String(k).startsWith('k.'))return kValid(k);const p=String(k).split('.').map(Number),A=MS.find(x=>x.mo===p[0]);return !!(A&&A.d[p[1]]&&p[2]>=0&&p[2]<A.d[p[1]].length&&p.length===3)}
 function msTotal(A){return A.d.reduce((s,x)=>s+x.length,0)}
 function msSet(b){return new Set(miles.filter(m=>m.bayi===b).map(m=>m.key))}
 function msDone(b,A){const S=msSet(b);let c=0;A.d.forEach((x,di)=>x.forEach((_,j)=>{if(S.has(msKey(A.mo,di,j)))c++}));return c}
@@ -559,10 +694,12 @@ function renderMiles(){
   const el=$('tgbody');if(!el)return;
   const a=active();
   if(!a||!a.lahir){el.innerHTML='<div class="card"><h2>Pilih profil dulu</h2><p class="sub" style="margin:0">Ceklist perkembangan dibuat untuk tiap bayi. Buat profil di tab Profil.</p></div>';return}
+  const ver=msVer(),vch='<div class="chips" style="margin-bottom:12px"><button type="button" class="chip" data-ver="cdc" aria-pressed="'+(ver==='cdc')+'">Versi CDC</button><button type="button" class="chip" data-ver="kia" aria-pressed="'+(ver==='kia')+'">Buku KIA</button></div>';
+  if(ver==='kia'){const sc0=el.querySelector('#tgages'),sl0=sc0?sc0.scrollLeft:0;el.innerHTML=vch+renderKia(el,a);const n0=el.querySelector('#tgages');if(n0){const p=n0.querySelector('[aria-pressed="true"]');n0.scrollLeft=sl0;if(p&&(p.offsetLeft<sl0||p.offsetLeft+p.offsetWidth>sl0+n0.clientWidth))n0.scrollLeft=Math.max(0,p.offsetLeft-16)}return}
   const now=msNow(a),cur=(msSel>=0&&msSel<MS.length)?msSel:now,A=MS[cur],S=msSet(a.id),nm=esc(a.nama);
   const chips=MS.map((x,i)=>{const c=msDone(a.id,x),t=msTotal(x);let cls=i<now?(c===t?'ok':'miss'):(i===now?'now':'future');return '<button type="button" class="chip '+cls+'" data-ai="'+i+'" aria-pressed="'+(i===cur)+'">'+(cls==='ok'?'✓ ':'')+x.l+'</button>'}).join('');
   const c=msDone(a.id,A),t=msTotal(A),young=ageM(a.lahir,Date.now())<2&&cur===0;
-  let h='<div class="agebar" id="tgages">'+chips+'</div>';
+  let h=vch+'<div class="agebar" id="tgages">'+chips+'</div>';
   h+='<div class="card pg"><h2>Usia '+nm+(cur===now?' <span class="badge">Usia sekarang</span>':'')+'</h2><div class="big2">'+c+' <small>dari '+t+' sudah bisa</small></div><div class="pbar"><i style="width:'+Math.round(c/t*100)+'%"></i></div><div class="sub" style="margin:0">'+(young?'Ceklist pertama untuk usia 2 bulan. '+nm+' belum 2 bulan, jadi wajar kalau belum semua bisa.':'Ceklist usia <b>'+A.f+'</b>. Centang yang sudah dilakukan '+nm+'.')+'</div></div>';
   A.d.forEach((items,di)=>{
     const k=items.filter((_,j)=>S.has(msKey(A.mo,di,j))).length;
@@ -587,6 +724,7 @@ async function msToggle(key){
 }
 function msDoc(a){
   if(!a.lahir)return '';
+  if(msVer()==='kia')return kiaDoc(a);
   const now=msNow(a),A=MS[now],S=msSet(a.id),miss=[];
   A.d.forEach((x,di)=>x.forEach((t,j)=>{if(!S.has(msKey(A.mo,di,j)))miss.push(t)}));
   const rows=MS.slice(0,now+1).map(x=>'<tr><td>'+x.f+'</td><td>'+msDone(a.id,x)+' dari '+msTotal(x)+'</td></tr>').join('');
@@ -596,11 +734,339 @@ function msDoc(a){
 function msEv(ev){
   const k=ev.target.closest('[data-k]');if(k){msToggle(k.dataset.k);return}
   const c=ev.target.closest('[data-ai]');if(c){msSel=+c.dataset.ai;renderMiles();return}
+  const vv=ev.target.closest('[data-ver]');if(vv){setVer(vv.dataset.ver);return}
+  const ki=ev.target.closest('[data-ki]');if(ki){kSel=+ki.dataset.ki;renderMiles();return}
   const g=ev.target.closest('[data-go]');if(g){msSel=+g.dataset.go;renderMiles();try{window.scrollTo(0,0)}catch(e){}}
 }
 $('tgbody').onclick=msEv;
 $('tgbody').onkeydown=ev=>{if((ev.key===' '||ev.key==='Enter')&&ev.target.closest('[data-k]')){ev.preventDefault();msEv(ev)}};
-function renderAll(){renderHero();renderToday();renderList();renderBabyBar();renderProfiles();renderWeight();renderHeight();renderAlerts();renderKinds();renderHdr();renderSumCard();renderMiles();renderDaily();drawReport(false);bkSummary()}
+function renderAll(){renderHero();renderToday();renderList();renderBabyBar();renderProfiles();renderWeight();renderHeight();renderAlerts();renderKinds();renderHdr();renderSumCard();renderMiles();renderSehat();renderSet();renderJadwalRem();renderDaily();drawReport(false);bkSummary()}
+/* ===== Kesehatan, Tonggak KIA, Kepala dan LiLA (catatan bersama) ===== */
+const KIA=[["29 hr–3 bln", "29 hari – 3 bulan", ["Bayi bisa mengangkat kepala mandiri hingga setinggi 45 derajat", "Bayi bisa menggerakkan kepala dari kiri/kanan ke tengah", "Bayi bisa melihat dan menatap wajah anda", "Bayi bisa mengoceh spontan atau bereaksi dengan mengoceh", "Bayi suka tertawa keras", "Bayi bereaksi terkejut terhadap suara keras", "Bayi membalas tersenyum ketika diajak bicara/tersenyum", "Bayi mengenal ibu dengan penglihatan, penciuman, pendengaran, kontak"], ["Peluk, cium, ayun bayi", "Senyum, tatap mata, ajak bicara", "Tirukan ocehan dan mimik bayi", "Gantung benda berwarna dan berbunyi, biarkan bayi meraih dan meraba", "Gulingkan kanan-kiri, tengkurap-telentang"], "hal. 53"], ["3–6 bln", "3 – 6 bulan", ["Bayi bisa berbalik dari telungkup ke telentang", "Bayi bisa mengangkat kepala secara mandiri hingga tegak 90°", "Bayi bisa mempertahankan posisi kepala tetap tegak dan stabil", "Bayi bisa menggenggam mainan kecil atau mainan bertangkai", "Bayi bisa meraih benda yang ada dalam jangkauannya", "Bayi bisa mengamati tangannya sendiri", "Bayi berusaha memperluas pandangan", "Bayi mengarahkan matanya pada benda-benda kecil", "Bayi mengeluarkan suara gembira bernada tinggi atau memekik", "Bayi tersenyum ketika melihat mainan/gambar yang menarik saat bermain sendiri"], ["Cari sumber suara bersama bayi", "Bermain cilukba, melihat wajah di cermin", "Peluk, mengayun, ajak melihat dan meraih", "Tunjukkan benda kecil dan benda bergerak", "Berguling-guling dan latihan duduk"], "hal. 55"], ["6–9 bln", "6 – 9 bulan", ["Bayi bisa duduk secara mandiri", "Bayi belajar berdiri, kedua kakinya menyangga sebagian berat badan", "Bayi bisa merangkak meraih mainan atau mendekati seseorang", "Bayi bisa memindahkan benda dari satu tangan ke tangan lainnya", "Bayi bisa memungut 2 benda, kedua tangan pegang 2 benda pada saat bersamaan", "Bayi bisa memungut benda sebesar kacang dengan cara meraup", "Bayi bersuara tanpa arti: mamama, bababa, dadada, tatatata", "Bayi mencari mainan/benda yang dijatuhkan", "Bayi bermain tepuk tangan/cilukba", "Bayi bergembira dengan melempar benda"], ["Panggil namanya, bersalaman, tepuk tangan, melambai", "Kenalkan nama orang (papa/mama) dan benda sekitar", "Tunjuk dan sebutkan nama gambar, bacakan dongeng", "Beri mainan untuk dipegang dua tangan dan benda kecil untuk dimasukkan ke wadah", "Sembunyikan lalu cari mainan bersama", "Latih duduk, merangkak, berdiri berpegangan"], "hal. 62"], ["9–12 bln", "9 – 12 bulan", ["Bayi bisa mengangkat badannya ke posisi berdiri", "Bayi belajar berdiri selama 30 detik atau berpegangan di kursi", "Bayi dapat berjalan dengan dituntun", "Bayi mengulurkan lengan/badan untuk meraih mainan yang diinginkan", "Bayi bisa menggenggam erat pensil", "Bayi memasukkan benda ke mulut", "Bayi mengulang menirukan bunyi yang didengar", "Bayi menyebut 2-3 suku kata yang sama tanpa arti", "Bayi mengeksplorasi sekitar, ingin tahu, ingin menyentuh apa saja", "Bayi bereaksi terhadap suara yang perlahan atau bisikan", "Bayi senang diajak bermain cilukba", "Bayi mengenal anggota keluarga, takut pada orang yang belum dikenal"], ["Berbicara dengan boneka, tunjuk dan sebutkan orang/benda/bagian tubuh yang dikenal", "Bacakan dongeng sambil menyuruh menunjuk", "Menyusun balok, memasukkan benda kecil ke wadah", "Sembunyikan dan cari mainan", "Beri pensil untuk mencoret-coret kertas", "Latih duduk, merangkak, berdiri berpegangan, berjalan mundur, jinjit"], "hal. 63"], ["12–18 bln", "12 – 18 bulan", ["Anak bisa berdiri sendiri tanpa berpegangan", "Anak bisa membungkuk memungut mainan kemudian berdiri kembali", "Anak bisa berjalan mundur lima langkah", "Anak bisa memanggil ayah dengan kata “papa”, memanggil ibu dengan kata “mama”", "Anak bisa menumpuk dua kubus", "Anak bisa memasukkan kubus di kotak", "Anak bisa menunjuk apa yang diinginkan tanpa menangis/merengek, bisa mengeluarkan suara yang menyenangkan atau menarik tangan ibu", "Anak bisa memperlihatkan rasa cemburu/bersaing"], ["Berjalan mundur, naik tangga, tangkap dan lempar bola", "Menyusun balok atau puzzle, menggambar", "Bermain air, meniup, menendang bola", "Bercerita tentang gambar di buku, menyebutkan nama benda, menyanyi", "Main telepon-teleponan, bermain dengan teman sebaya, petak umpet", "Merapikan mainan, membuka baju, makan bersama"], "hal. 68"], ["18–24 bln", "18 – 24 bulan", ["Anak bisa berdiri sendiri tanpa berpegangan 30 detik", "Anak bisa berjalan tanpa terhuyung-huyung", "Anak bisa menumpuk 4 buah kubus", "Anak bisa memungut benda kecil dengan ibu jari dan jari telunjuk", "Anak bisa menggelindingkan bola ke arah sasaran", "Anak bisa menyebut 3 – 6 kata yang mempunyai arti", "Anak bisa membantu/menirukan pekerjaan rumah tangga", "Anak bisa memegang cangkir sendiri, belajar makan-minum sendiri"], ["Bicara, bertanya, bercerita, bernyanyi, tanya jawab", "Beri perintah sederhana, ajak membantu pekerjaan", "Melepas baju, merapikan mainan, makan bersama dengan sendok garpu", "Menyusun balok, memasang puzzle, menggambar, membentuk lilin", "Berjalan, berlari, melompat, berdiri satu kaki, naik turun tangga", "Melempar, menangkap, menendang bola"], "hal. 69"]];
+const IMUN=[[0,'Hepatitis B (HB0)','0–24 jam'],[1,'BCG'],[1,'Polio tetes (OPV) 1'],[2,'DPT-HB-Hib 1'],[2,'Polio tetes (OPV) 2'],[2,'PCV 1'],[2,'Rotavirus (RV) 1*'],[3,'DPT-HB-Hib 2'],[3,'Polio tetes (OPV) 3'],[3,'PCV 2'],[3,'Rotavirus (RV) 2*'],[4,'DPT-HB-Hib 3'],[4,'Polio tetes (OPV) 4'],[4,'Polio suntik (IPV) 1'],[4,'Rotavirus (RV) 3*'],[9,'Campak-Rubela 1'],[9,'Polio suntik (IPV) 2'],[10,'Japanese Encephalitis (JE)**','Hanya daerah endemis'],[12,'PCV 3'],[18,'DPT-HB-Hib lanjutan'],[18,'Campak-Rubela 2']];
+const MPB={a:{r:'6–8 bulan',por:'2–3 sendok makan, naik bertahap sampai ½ mangkok 250 ml (125 ml)',tx:'Bubur kental',fr:'2–3 kali makan utama + 1–2 selingan',k:'200 kkal per hari',main:3,ex:['Nasi 30 g + telur + tempe + wortel, dimasak jadi bubur kental','Tambahkan minyak kelapa atau lemak lain untuk energi']},
+ b:{r:'9–11 bulan',por:'½ – ¾ mangkok 250 ml (125–200 ml)',tx:'Bubur kasar atau cincang',fr:'3–4 kali makan utama + 1–2 selingan',k:'300 kkal per hari',main:4,ex:['Nasi 45 g + ikan kembung + buncis, dicincang','Sayur bayam sebagai pelengkap']},
+ c:{r:'12–23 bulan',por:'¾ – 1 mangkok 250 ml',tx:'Makanan keluarga, dicincang',fr:'3–4 kali makan utama + 1–2 selingan',k:'550 kkal per hari',main:4,ex:['Nasi 55 g + hati ayam + sayur','Selingan: perkedel kentang isi daging']}};
+function setNotes(a){notes=(a||[]).filter(x=>x&&typeof x.id==='string'&&typeof x.bayi==='string'&&typeof x.k==='string');renderAll()}
+function myN(k){return activeId?notes.filter(n=>n.bayi===activeId&&n.k===k):[]}
+function nHas(id){return notes.some(n=>n.id===id)}
+function nPut(rec){const before=notes;setNotes(notes.filter(n=>n.id!==rec.id).concat([rec]));store.saveNote(rec).catch(e=>{setNotes(before);status('Gagal menyimpan ('+((e&&e.message)||'tidak diketahui')+'). Coba lagi.')})}
+function nDrop(id){const before=notes;setNotes(notes.filter(n=>n.id!==id));store.delNote(id).catch(e=>{setNotes(before);status('Gagal menghapus. Coba lagi.')})}
+function nTog(id,rec){nHas(id)?nDrop(id):nPut(rec)}
+function dStr(ms){const d=new Date(ms);return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())}
+function addMo(lahir,m){const d=new Date(lahir+'T12:00');d.setMonth(d.getMonth()+m);return d.getTime()}
+function curAge(a){if(!a||!a.lahir)return 0;const b=new Date(a.lahir+'T12:00'),n=new Date();let m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;return Math.max(0,m)}
+function kiaNow(m){return m<3?0:m<6?1:m<9?2:m<12?3:m<18?4:5}
+function kKey(b,j){return 'k.'+b+'.'+j}
+function kValid(k){const p=String(k).split('.');if(p[0]!=='k'||p.length!==3)return false;const b=+p[1],j=+p[2];return Number.isInteger(b)&&Number.isInteger(j)&&!!KIA[b]&&j>=0&&j<KIA[b][2].length}
+function msVer(){const a=active();if(!a)return 'cdc';const p=notes.find(n=>n.id==='n_'+a.id+'_pref');return p&&p.ms==='kia'?'kia':'cdc'}
+function setVer(v){const a=active();if(!a)return;nPut({id:'n_'+a.id+'_pref',bayi:a.id,k:'pref',t:Date.now(),ms:v})}
+function kDone(b,B){const S=msSet(b);let c=0;KIA.forEach((x,i)=>{});return KIA[B][2].filter((_,j)=>S.has(kKey(B,j))).length}
+function renderKia(el,a){
+  const m=curAge(a),now=kiaNow(m),cur=(kSel>=0&&kSel<KIA.length)?kSel:now,A=KIA[cur],S=msSet(a.id),nm=esc(a.nama);
+  const chips=KIA.map((x,i)=>{const c=kDone(a.id,i),t=x[2].length;const cls=i<now?(c===t?'ok':'miss'):(i===now?'now':'future');return '<button type="button" class="chip '+cls+'" data-ki="'+i+'" aria-pressed="'+(i===cur)+'">'+(cls==='ok'?'✓ ':'')+esc(x[0])+'</button>'}).join('');
+  const c=kDone(a.id,cur),t=A[2].length;
+  let h='<div class="agebar" id="tgages">'+chips+'</div>';
+  h+='<div class="card pg"><h2>Usia '+nm+(cur===now?' <span class="badge">Usia sekarang</span>':'')+'</h2><div class="big2">'+c+' <small>dari '+t+' sudah bisa</small></div><div class="pbar"><i style="width:'+Math.round(c/t*100)+'%"></i></div><div class="sub" style="margin:0">Penanda perkembangan usia <b>'+esc(A[1])+'</b> dari Buku KIA. Jika anak belum bisa salah satu hal ini, segera bawa ke Puskesmas.</div></div>';
+  const miss=[];for(let i=0;i<now;i++){const n=KIA[i][2].length-kDone(a.id,i);if(n>0)miss.push([i,n])}
+  if(miss.length)h+='<div class="card" style="background:var(--dbf-s);border-color:var(--dbf)"><h2 style="color:var(--dbf)">Perlu diperiksakan</h2><div class="sub" style="margin:0;color:var(--ink)">Ada penanda usia '+miss.map(x=>KIA[x[0]][0]).join(', ')+' yang belum dicentang. Bawa '+nm+' ke Puskesmas atau Posyandu untuk dicek.</div></div>';
+  h+='<div class="card"><h2>Penanda perkembangan</h2>'+A[2].map((x,j)=>{const key=kKey(cur,j),on=S.has(key);return '<div class="ms'+(on?' on':'')+'" role="checkbox" aria-checked="'+on+'" tabindex="0" data-k="'+key+'"><div class="bx">✓</div><div class="tx">'+esc(x)+'</div></div>'}).join('')+'</div>';
+  h+='<div class="card tipc"><h2>Saran stimulasi usia '+esc(A[1])+'</h2><ol class="tips">'+A[3].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>';
+  h+='<p class="src">Sumber: Buku KIA Kemenkes 2024, "Penanda Perkembangan Anak" dan "Stimulasi" ('+esc(A[4])+'). Bukan pengganti pemeriksaan tenaga kesehatan.</p>';
+  return h;
+}
+function kiaDoc(a){
+  const m=curAge(a),now=kiaNow(m),S=msSet(a.id);
+  const rows=KIA.slice(0,now+1).map((x,i)=>'<tr><td>'+esc(x[1])+'</td><td>'+kDone(a.id,i)+' dari '+x[2].length+'</td></tr>').join('');
+  const miss=KIA[now][2].filter((_,j)=>!S.has(kKey(now,j)));
+  return '<h2>Penanda perkembangan (Buku KIA)</h2><table><tr><th>Usia</th><th>Sudah bisa</th></tr>'+rows+'</table><p>'+(miss.length?'Belum dicentang pada usia '+esc(KIA[now][1])+':<br>'+miss.map(esc).join('<br>'):'Semua penanda usia '+esc(KIA[now][1])+' sudah dicentang.')+'</p>';
+}
+/* ---- ics (kalender HP) ---- */
+function icsEsc(s){return String(s).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n')}
+function icsEvent(uid,ms,title,desc,rrule){
+  const d=new Date(ms),e=new Date(ms+864e5),f=x=>x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate());
+  return ['BEGIN:VEVENT','UID:'+uid+'@catatan-minum-bayi','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+f(d),'DTEND;VALUE=DATE:'+f(e),'SUMMARY:'+icsEsc(title),'DESCRIPTION:'+icsEsc(desc),rrule?'RRULE:'+rrule:null,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:-P1D','END:VALARM','END:VEVENT'].filter(Boolean).join('\r\n');
+}
+async function icsSave(name,events){
+  const txt='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Catatan Minum Si Kecil//ID\r\nCALSCALE:GREGORIAN\r\n'+events.join('\r\n')+'\r\nEND:VCALENDAR\r\n';
+  return saveFileText(name,txt,'text/calendar');
+}
+function shMsg(t){const e=$('shmsg');if(e){e.textContent=t;setTimeout(()=>{if(e.textContent===t)e.textContent=''},4000)}}
+/* ---- Kesehatan ---- */
+const SHT=[['imun','Imunisasi'],['tonggak','Tonggak'],['mpasi','MPASI'],['jadwal','Jadwal']];
+function imPlan(){const m=new Map();jAll().filter(n=>n.tp==='imunisasi'&&!n.done).forEach(n=>(n.imi||[]).forEach(i=>{const o=m.get(i);if(o==null||n.t<o)m.set(i,n.t)}));return m}
+function shImun(a){
+  const am=curAge(a),done=new Map(myN('imun').map(n=>[n.i,n])),plan=imPlan(),total=IMUN.length,nd=done.size;
+  const months=[...new Set(IMUN.map(x=>x[0]))],complete=m=>IMUN.every((x,i)=>x[0]!==m||done.has(i));
+  const nxt=months.find(m=>m>=am&&!complete(m)),late=IMUN.filter((x,i)=>x[0]<am&&!done.has(i)).length;
+  let h='<div class="imh"><b>'+nd+' dari '+total+'</b><div class="pbar" style="flex:1;margin:0"><i style="width:'+Math.round(nd/total*100)+'%"></i></div><button type="button" class="link imall" data-imall="1">'+(months.some(m=>imOpen[m]!==false&&(m in imOpen?imOpen[m]:true)&&false)?'':'Buka / lipat semua')+'</button></div>'
+   +'<div class="sub" style="margin:0 2px 6px">'+(late?'<b style="color:var(--dbf)">'+late+' lewat jadwal.</b> ':'')+(nxt!=null?'Berikutnya: '+(nxt===0?'lahir':nxt+' bulan')+', '+shortDate(addMo(a.lahir,nxt))+'.':'Semua sudah tercatat.')+'</div><div class="imc">';
+  months.forEach(m=>{
+    const idx=IMUN.map((x,i)=>i).filter(i=>IMUN[i][0]===m),nn=idx.filter(i=>done.has(i)).length,full=nn===idx.length;
+    const open=(m in imOpen)?imOpen[m]:(!full&&(m<=am||m===nxt));
+    const st=full?['background:var(--prh-s);color:var(--prh)','✓']:m<am?['background:var(--dbf-s);color:var(--dbf)',nn+'/'+idx.length]:m===am?['background:#fff3cf;color:#8a5a00',nn+'/'+idx.length]:['background:var(--line);color:var(--mute)',nn+'/'+idx.length];
+    h+='<button type="button" class="imgh" data-imtog="'+m+'" aria-expanded="'+open+'"><span style="width:12px;color:var(--mute)">'+(open?'▾':'▸')+'</span><b>'+(m===0?'Lahir':m+' bulan')+'</b><span class="gd">'+shortDate(addMo(a.lahir,m))+'</span><span class="st" style="'+st[0]+'">'+st[1]+'</span></button>';
+    if(open)idx.forEach(i=>{
+      const x=IMUN[i],n=done.get(i),on=!!n;
+      h+='<div class="imr'+(on?' on':'')+'"><button type="button" class="imb" role="checkbox" aria-checked="'+on+'" aria-label="'+esc(x[1])+'" data-im="'+i+'">✓</button><div class="nm">'+esc(x[1])+(x[2]?' <small style="color:var(--mute)">'+esc(x[2])+'</small>':'')+'</div>'
+       +(on?'<input type="date" data-imd="'+i+'" value="'+ymd(n.t)+'" max="'+todayStr()+'" aria-label="Tanggal '+esc(x[1])+'"><button type="button" class="imx" data-imrx="'+i+'" aria-label="Catat reaksi">💬</button>':(plan.has(i)?'<span class="dt">rencana '+shortDate(plan.get(i))+'</span>':''))+'</div>';
+      if(on&&imRx===String(i))h+='<div class="imrx"><input type="text" id="imrxin" data-imrxin="'+i+'" maxlength="80" placeholder="Reaksi: demam, bengkak, rewel..." value="'+esc(n.rx||'')+'"></div>';
+      else if(on&&n.rx)h+='<div class="imrx" data-imrx="'+i+'">Reaksi: '+esc(n.rx)+'</div>';
+    });
+  });
+  h+='</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="chip" data-act="ics-imun">Kalender HP</button><button type="button" class="chip" data-jgo="1">Rencanakan di Jadwal</button></div>'
+   +'<p class="src" style="margin:10px 0">*Rotavirus, **JE: hanya wilayah yang sudah memulai program. Vitamin A (Feb, Agu) dan obat cacing ditanyakan ke Posyandu. Sumber: Buku KIA 2024 hal. 124–125.</p>';
+  return h;
+}
+function shMpasi(a){
+  const m=curAge(a),k=mpSel||(m>=12?'c':m>=9?'b':'a'),P=MPB[k],today=dStr(Date.now()),eaten=new Set(myN('mpasi').filter(n=>n.d===today).map(n=>n.i));
+  let h='';
+  if(m<6){const st=addMo(a.lahir,6),dd=Math.round((st-Date.now())/864e5);h+='<div class="note"><span>🍚</span><span>'+esc(a.nama)+' belum 6 bulan. ASI saja dulu sampai 6 bulan. MPASI mulai sekitar '+fullDate(st)+' ('+dd+' hari lagi). Panduan di bawah bisa dilihat dulu.</span></div>'}
+  h+='<div class="chips" style="margin-bottom:12px">'+Object.keys(MPB).map(x=>'<button type="button" class="chip" data-mp="'+x+'" aria-pressed="'+(x===k)+'">'+MPB[x].r+'</button>').join('')+'</div>';
+  const R=(l,v)=>'<div class="srow"><span>'+l+'</span><b>'+v+'</b></div>';
+  h+='<div class="card"><h2>Panduan usia '+P.r+'</h2>'+R('Takaran sekali makan',P.por)+R('Tekstur',P.tx)+R('Frekuensi',P.fr)+R('Energi dari MPASI',P.k)+R('ASI','Lanjutkan menyusui')+'</div>';
+  const n=P.main+2;let b='';for(let i=0;i<n;i++)b+='<button type="button" class="chip" data-meal="'+i+'" aria-pressed="'+eaten.has(i)+'" style="min-height:48px;margin:0 6px 6px 0">'+(i<P.main?'Utama '+(i+1):'Selingan '+(i-P.main+1))+(eaten.has(i)?' ✓':'')+'</button>';
+  h+='<div class="card"><h2>Catatan makan hari ini <span class="badge">'+eaten.size+' dari '+n+'</span></h2>'+b+'</div>';
+  h+='<div class="card"><h2>Contoh menu dari buku</h2>'+P.ex.map(x=>'<div style="padding:5px 0">🍚 '+esc(x)+'</div>').join('')+'<p class="sub">Utamakan protein hewani (telur, ikan, hati ayam, daging) untuk membantu mencegah stunting.</p></div>';
+  h+='<p class="src">Sumber: Buku KIA Kemenkes 2024, "MPASI 6–12 bulan" hal. 58–59. Bukan pengganti saran tenaga kesehatan.</p>';
+  return h;
+}
+/* ---- Jadwal (Posyandu, dokter, imunisasi) ---- */
+const JT={posyandu:['Posyandu','var(--prh)'],dokter:['Dokter','var(--dbf)'],imunisasi:['Imunisasi','#d98a14']};
+let jf={tp:'posyandu',sel:[],rep:false},jMo=0,jDay='',jEdit='',jMore=false,jOld=false,imOpen={},imRx='',skipKeep=false;
+function jAll(){
+  const a=active();if(!a)return [];
+  let L=myN('jadwal').concat(myN('dokter').map(n=>Object.assign({},n,{tp:'dokter',lg:1})));
+  const py=notes.find(n=>n.id==='n_'+a.id+'_py');
+  if(py&&py.dom&&!L.some(n=>n.tp==='posyandu'&&n.rep))L.push({id:py.id,bayi:a.id,k:'posy',tp:'posyandu',rep:1,lg:2,t:new Date(2020,0,py.dom,9,0).getTime(),who:'',why:'',done:false});
+  return L;
+}
+function jOcc(n,from,to){
+  if(n.rep&&n.tp==='posyandu'){
+    const d0=new Date(n.t),out=[];let y=new Date(from).getFullYear(),m=new Date(from).getMonth();
+    for(let g=0;g<40;g++){
+      const dd=Math.min(d0.getDate(),new Date(y,m+1,0).getDate()),dt=new Date(y,m,dd,d0.getHours(),d0.getMinutes()).getTime();
+      if(dt>to)break;if(dt>=from&&dt>=dayStart(n.t))out.push(Object.assign({},n,{t:dt,occ:1}));
+      m++;if(m>11){m=0;y++}
+    }
+    return out;
+  }
+  return n.t>=from&&n.t<=to?[n]:[];
+}
+function jEvents(from,to){const o=[];jAll().forEach(n=>jOcc(n,from,to).forEach(e=>o.push(e)));return o.sort((x,y)=>x.t-y.t)}
+function jRel(t){const d=Math.round((dayStart(t)-dayStart(Date.now()))/864e5);return d<0?'Terlewat '+(-d)+' hari':d===0?'Hari ini':d===1?'Besok':'dalam '+d+' hari'}
+function jTitle(e){
+  if(e.tp==='imunisasi')return (e.imi||[]).map(i=>IMUN[i]?IMUN[i][1]:'').filter(Boolean).join(', ')||'Imunisasi';
+  return (e.who||JT[e.tp][0])+(e.why?' · '+e.why:'');
+}
+function jFormSet(n){jf={tp:n.tp,sel:(n.imi||[]).slice(),rep:!!n.rep}}
+function shJadwal(a){
+  const now=new Date(),t0=dayStart(Date.now());
+  const y0=new Date(now.getFullYear(),now.getMonth()+jMo,1),yy=y0.getFullYear(),mm=y0.getMonth();
+  const ev=jEvents(new Date(yy,mm,1).getTime(),new Date(yy,mm+1,1).getTime()-1),byDay={};
+  ev.forEach(e=>{const d=new Date(e.t).getDate();(byDay[d]=byDay[d]||new Set()).add(e.tp)});
+  const first=(y0.getDay()+6)%7,days=new Date(yy,mm+1,0).getDate(),todayKey=ymd(Date.now()),dsel=jDay||todayStr();
+  let cal=['S','S','R','K','J','S','M'].map(x=>'<span class="ch">'+x+'</span>').join('')+'<span></span>'.repeat(first);
+  for(let d=1;d<=days;d++){const key=yy+'-'+pad(mm+1)+'-'+pad(d),s=byDay[d];
+    cal+='<button type="button" class="cd'+(key===dsel?' pk':'')+(key===todayKey?' td':'')+'" data-jday="'+key+'" aria-label="'+d+' '+y0.toLocaleDateString('id-ID',{month:'long'})+(s?', ada jadwal':'')+'" aria-pressed="'+(key===dsel)+'">'+d+'<span class="dots">'+(s?[...s].map(t=>'<i style="background:'+(key===dsel?'#fff':JT[t][1])+'"></i>').join(''):'')+'</span></button>'}
+  let h='<div class="card" style="padding:12px"><div class="row2" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><button type="button" class="chip" data-jmo="-1" aria-label="Bulan sebelumnya" style="min-width:44px">‹</button><b>'+y0.toLocaleDateString('id-ID',{month:'long',year:'numeric'})+'</b><button type="button" class="chip" data-jmo="1" aria-label="Bulan berikutnya" style="min-width:44px">›</button></div><div class="cal">'+cal+'</div>'
+   +'<div style="display:flex;gap:12px;font-size:.72rem;color:var(--mute);margin-top:8px">'+Object.keys(JT).map(k=>'<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+JT[k][1]+';margin-right:4px"></i>'+JT[k][0]+'</span>').join('')+'</div>';
+  const dayEv=ev.filter(e=>ymd(e.t)===dsel);
+  if(jDay)h+='<div class="sub" style="margin:8px 0 0">'+fullDate(new Date(dsel+'T12:00').getTime())+': '+(dayEv.length?dayEv.map(e=>esc(JT[e.tp][0]+(e.tp==='imunisasi'?'':' '+(e.who||'')))).join(', '):'belum ada jadwal')+'</div>';
+  h+='</div>';
+  /* daftar akan datang */
+  const up0=jEvents(t0,t0+180*864e5),seen=new Set(),up=[];
+  up0.forEach(e=>{if(e.done)return;if(e.rep){if(seen.has(e.id))return;seen.add(e.id)}up.push(e)});
+  const od=jAll().filter(n=>!n.rep&&!n.done&&n.t<t0).sort((x,y)=>x.t-y.t);
+  const old=jAll().filter(n=>!n.rep&&(n.done||n.t<t0)).sort((x,y)=>y.t-x.t).slice(0,6);
+  const row=(e,past)=>{
+    const c=JT[e.tp],res=e.tp==='dokter'&&(e.done||e.res);
+    return '<div class="jr"><div class="jt"><i style="background:'+c[1]+'"></i><div style="flex:1;min-width:0"><b>'+esc(c[0])+'</b> <span class="mute2">'+esc(jTitle(e))+'</span><div class="mute2">'+fullDate(e.t)+(e.tp==='dokter'?', '+hm(e.t).replace('.',':'):'')+(e.rep?' · tiap bulan':'')+(past?'':' · '+jRel(e.t))+(e.done?' · selesai':'')+'</div></div></div>'
+     +(res?'<input type="text" data-jres="'+esc(e.id)+'" maxlength="120" placeholder="Hasil pemeriksaan atau catatan" value="'+esc(e.res||'')+'" style="margin:6px 0 0;padding:7px 9px;font-size:.85rem">':'')
+     +'<div class="jb">'+(e.rep?'':'<button type="button" class="chip" data-jdone="'+esc(e.id)+'">'+(e.done?'Batalkan':e.tp==='imunisasi'?'Sudah diberikan':e.tp==='dokter'?'Sudah diperiksa':'Sudah')+'</button>')
+     +(past?'':'<button type="button" class="chip" data-jics="'+esc(e.id)+'">Kalender HP</button>')
+     +(e.lg===2?'':'<button type="button" class="chip" data-jedit="'+esc(e.id)+'">Ubah</button>')+'<button type="button" class="link" data-jdel="'+esc(e.id)+'">Hapus</button></div></div>'};
+  h+='<div class="card"><h2>Jadwal akan datang'+(up.length?' <span class="badge">'+up.length+'</span>':'')+'</h2>'
+   +(od.length?'<div class="sub" style="margin:0 0 4px;color:var(--dbf)"><b>Terlewat dan belum ditandai</b></div>'+od.map(e=>row(e,false)).join(''):'')
+   +(up.length?up.slice(0,8).map(e=>row(e,false)).join(''):(od.length?'':'<p class="sub" style="margin:0">Belum ada jadwal. Tambahkan di bawah.</p>'))
+   +(up.length||od.length?'<button type="button" class="ghost" data-act="jics-all">Semua jadwal ke kalender HP</button>':'')
+   +(old.length?'<button type="button" class="link" data-jold="1" style="margin-top:8px">'+(jOld?'Sembunyikan':'Lihat')+' jadwal sebelumnya ('+old.length+')</button>'+(jOld?old.map(e=>row(e,true)).join(''):''):'')+'</div>';
+  /* saran standar */
+  const am=curAge(a),done=new Set(myN('imun').map(n=>n.i)),planned=new Set();
+  jAll().filter(n=>n.tp==='imunisasi'&&!n.done).forEach(n=>(n.imi||[]).forEach(i=>planned.add(i)));
+  const months=[...new Set(IMUN.map(x=>x[0]))],nm=months.find(m=>m>=am&&IMUN.some((x,i)=>x[0]===m&&!done.has(i)&&!planned.has(i)));
+  if(nm!=null)h+='<div class="card" style="background:#fff3cf;border-color:#f1dfa6;padding:12px"><div style="font-size:.9rem"><b>Imunisasi standar berikutnya:</b> usia '+(nm===0?'lahir':nm+' bulan')+' ('+fullDate(addMo(a.lahir,nm))+')<div class="mute2" style="color:#8a5a00">'+IMUN.filter((x,i)=>x[0]===nm&&!done.has(i)).map(x=>esc(x[1])).join(', ')+'</div></div><button type="button" class="chip" data-jplan="'+nm+'" style="margin-top:8px">Rencanakan tanggalnya</button></div>';
+  /* form */
+  const ed=jEdit?notes.find(n=>n.id===jEdit):null,lock=ed&&ed.lg===1;
+  const lbl={posyandu:'Lokasi (opsional)',dokter:'Dokter atau tempat',imunisasi:'Tempat (opsional)'}[jf.tp];
+  const vax=IMUN.map((x,i)=>i).filter(i=>!done.has(i)&&(IMUN[i][0]<=am+1||jf.sel.includes(i)));
+  h+='<div class="card" id="jform"><h2>'+(ed?'Ubah jadwal':'Tambah jadwal')+'</h2><div class="chips">'+Object.keys(JT).map(k=>'<button type="button" class="chip" data-jtp="'+k+'" aria-pressed="'+(jf.tp===k)+'"'+(lock&&k!=='dokter'?' disabled':'')+'>'+JT[k][0]+'</button>').join('')+'</div>'
+   +'<label class="fld" for="jd">Tanggal</label><input type="date" id="jd" value="'+(ed&&!jDay?ymd(ed.t):dsel)+'">'
+   +(jf.tp==='dokter'?'<label class="fld" for="jt">Jam</label><input type="time" id="jt" value="'+(ed?hm(ed.t).replace('.',':'):'09:00')+'">':'')
+   +(jf.tp==='imunisasi'?'<div class="sub" style="margin:10px 0 4px">Imunisasi yang direncanakan</div><div class="chips">'+(vax.length?vax.map(i=>'<button type="button" class="chip" data-jvac="'+i+'" aria-pressed="'+jf.sel.includes(i)+'" style="min-height:40px;font-size:.82rem">'+esc(IMUN[i][1])+'</button>').join(''):'<span class="sub">Semua imunisasi sampai usia ini sudah tercatat.</span>')+'</div>':'<label class="fld" for="jw">'+lbl+'</label><input type="text" id="jw" maxlength="60" value="'+esc(ed?ed.who||'':'')+'" placeholder="'+(jf.tp==='dokter'?'Misalnya dr. Rina, RS Harapan':'Misalnya Posyandu Melati')+'">')
+   +(jf.tp==='imunisasi'?'<label class="fld" for="jw">'+lbl+'</label><input type="text" id="jw" maxlength="60" value="'+esc(ed?ed.who||'':'')+'" placeholder="Misalnya Puskesmas Kenanga">':'')
+   +(jf.tp!=='imunisasi'?'<label class="fld" for="jy">Keperluan (opsional)</label><input type="text" id="jy" maxlength="80" value="'+esc(ed?ed.why||'':'')+'" placeholder="'+(jf.tp==='dokter'?'Misalnya kontrol, batuk pilek':'Misalnya timbang dan imunisasi')+'">':'')
+   +(jf.tp==='posyandu'?'<button type="button" class="chip" data-jrep="1" aria-pressed="'+jf.rep+'" style="margin-top:12px;min-height:44px">'+(jf.rep?'✓ ':'')+'Ulangi tiap bulan di tanggal ini</button>':'')
+   +'<div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="save" data-act="jsave" style="flex:1;margin:0">'+(ed?'Simpan perubahan':'Simpan jadwal')+'</button>'+(ed?'<button type="button" class="ghost" data-jcancel="1" style="margin:0;flex:0 0 auto;width:auto">Batal</button>':'')+'</div></div>';
+  /* kegiatan */
+  const ym=now.getFullYear()+pad(now.getMonth()+1),pdone=new Set(myN('pc').filter(n=>n.m===ym).map(n=>n.c)),kel=myN('kelas').sort((x,y)=>y.t-x.t);
+  h+='<button type="button" class="ghost" data-jmore="1" aria-expanded="'+jMore+'" style="margin-top:0">'+(jMore?'▾':'▸')+' Kegiatan Posyandu dan Kelas Ibu Balita</button>';
+  if(jMore){
+    h+='<div class="card"><h2>Dilakukan bulan ini</h2>'+[['timbang','Timbang dan ukur panjang badan'],['imun','Imunisasi sesuai jadwal'],['vita','Vitamin A (Februari dan Agustus)'],['cacing','Obat cacing (usia 12 bulan ke atas)']].map(([c,t])=>'<div class="imr'+(pdone.has(c)?' on':'')+'"><button type="button" class="imb" role="checkbox" aria-checked="'+pdone.has(c)+'" aria-label="'+t+'" data-pc="'+c+'">✓</button><div class="nm">'+t+'</div></div>').join('')+'</div>'
+     +'<div class="card"><h2>Kelas Ibu Balita <span class="badge">'+kel.length+' kali hadir</span></h2>'+(kel.length?kel.slice(0,8).map(n=>'<div class="srow"><span>'+fullDate(n.t)+'</span><b><button type="button" class="link" data-kdel="'+esc(n.id)+'">Hapus</button></b></div>').join(''):'')+'<label class="fld" for="kdate">Tanggal hadir</label><input type="date" id="kdate" value="'+todayStr()+'"><button type="button" class="save" style="margin-top:10px" data-act="kelas">Catat hadir</button></div>';
+  }
+  h+='<p class="src">Sumber: Buku KIA Kemenkes 2024 (jadwal imunisasi hal. 124–125, Kelas Ibu Balita hal. 49). Jadwal ini pengingat pribadi, bukan pengganti informasi dari Posyandu atau tenaga kesehatan.</p>';
+  return h;
+}
+function jSave(a){
+  const d=$('jd').value,tm=$('jt')?$('jt').value:'09:00';if(!d){shMsg('Isi tanggalnya.');return}
+  const who=$('jw')?$('jw').value.trim():'',why=$('jy')?$('jy').value.trim():'';
+  if(jf.tp==='dokter'&&!who){shMsg('Isi nama dokter atau tempat.');return}
+  if(jf.tp==='imunisasi'&&!jf.sel.length){shMsg('Pilih imunisasi yang direncanakan.');return}
+  const ms=new Date(d+'T'+(tm||'09:00')).getTime(),ed=jEdit?notes.find(n=>n.id===jEdit):null;
+  const fields={t:ms,tp:jf.tp,who:who,why:why,rep:(jf.tp==='posyandu'&&jf.rep)?1:0,imi:jf.tp==='imunisasi'?jf.sel.slice():[]};
+  let rec;
+  if(ed){rec=Object.assign({},ed,fields);if(ed.k==='dokter'){rec.tp=undefined;delete rec.tp;delete rec.rep;delete rec.imi}}
+  else rec=Object.assign({id:'n_'+a.id+'_jd_'+ms.toString(36)+Math.random().toString(36).slice(2,5),bayi:a.id,k:'jadwal',done:false},fields);
+  skipKeep=true;nPut(rec);jEdit='';jDay=d;jf={tp:jf.tp,sel:[],rep:false};shMsg('Jadwal disimpan.');
+}
+function jEventIcs(a,e){
+  const c=JT[e.tp][0];return icsEvent('jd-'+e.id+(e.occ?'-r':''),e.t,c+' '+a.nama+(e.tp==='dokter'?' pukul '+hm(e.t).replace('.',':'):''),jTitle(e),(e.rep&&e.tp==='posyandu')?'FREQ=MONTHLY;BYMONTHDAY='+new Date(e.t).getDate():null);
+}
+function renderJadwalRem(){
+  const el=$('jrem');if(!el)return;const a=active();pdJ=0;
+  if(!a){el.classList.add('hide');updPdot();return}
+  const t0=dayStart(Date.now());
+  const od=jAll().filter(n=>!n.rep&&!n.done&&n.t<t0&&n.t>=t0-14*864e5),up0=jEvents(t0,t0+14*864e5-1).filter(e=>!e.done),seen=new Set(),up=[];
+  up0.forEach(e=>{if(e.rep){if(seen.has(e.id))return;seen.add(e.id)}up.push(e)});
+  const all=od.concat(up).slice(0,5);
+  el.classList.toggle('hide',!all.length);
+  $('jremlist').innerHTML=all.map(e=>{const d=Math.round((dayStart(e.t)-t0)/864e5),col=d<0?'r':d<=1?'y':'g';if(d<=1)pdJ++;
+    return '<div class="alrt"><span class="dot '+col+'"></span><span><b>'+esc(JT[e.tp][0])+'</b> '+esc(jTitle(e))+'<br><small style="color:var(--mute)">'+fullDate(e.t)+(e.tp==='dokter'?', '+hm(e.t).replace('.',':'):'')+' · '+jRel(e.t)+'</small></span></div>'}).join('');
+  updPdot();
+}
+function updPdot(){const pd=$('pdot');if(!pd)return;const n=pdAl+pdJ;pd.textContent=n>9?'9+':String(n);pd.classList.toggle('hide',!n);pd.setAttribute('aria-label',n+' pengingat')}
+function renderSehat(){
+  const el=$('shbody'),tg=$('tgbody');if(!el)return;
+  mark($('shsub'),shSub);
+  const ton=shSub==='tonggak';
+  tg.classList.toggle('hide',!ton);el.classList.toggle('hide',ton);
+  if(ton)return;
+  const a=active();
+  if(!a||!a.lahir){el.innerHTML='<div class="card"><h2>Pilih profil dulu</h2><p class="sub" style="margin:0">Data kesehatan dicatat untuk tiap bayi dan dihitung dari tanggal lahirnya. Buat profil di tab Profil.</p></div>';return}
+  if(el.querySelector('input:focus'))return;
+  let keep={};if(skipKeep){skipKeep=false}else el.querySelectorAll('input[id]').forEach(i=>{keep[i.id]=i.value});
+  el.innerHTML=(shSub==='imun'?shImun(a):shSub==='mpasi'?shMpasi(a):shJadwal(a))+'<div class="toast" id="shmsg"></div>';
+  Object.keys(keep).forEach(id=>{const i=el.querySelector('#'+id);if(i&&keep[id]&&id!=='kdate')i.value=keep[id]});
+  const f=el.querySelector('#imrxin');if(f)f.focus();
+}
+function shEv(ev){
+  const a=active();if(!a)return;const t=ev.target;let x;
+  const A=(k)=>(x=t.closest('['+k+']'))?x.getAttribute(k):null;
+  let v;
+  if((v=A('data-im'))!==null){const i=+v;imOpen[IMUN[i][0]]=true;const old=notes.find(n=>n.id==='n_'+a.id+'_im_'+i);if(old)nDrop(old.id);else nPut({id:'n_'+a.id+'_im_'+i,bayi:a.id,k:'imun',i:i,t:Date.now()});return}
+  if(A('data-imall')!==null){const ms=[...new Set(IMUN.map(q=>q[0]))],anyOpen=ms.some(m=>x.parentNode.parentNode.querySelector('[data-imtog="'+m+'"]')&&x.parentNode.parentNode.querySelector('[data-imtog="'+m+'"]').getAttribute('aria-expanded')==='true');ms.forEach(m=>{imOpen[m]=!anyOpen});renderSehat();return}
+  if((v=A('data-imtog'))!==null){imOpen[v]=x.getAttribute('aria-expanded')!=='true';renderSehat();return}
+  if((v=A('data-imrx'))!==null){imRx=imRx===v?'':v;renderSehat();return}
+  if(A('data-jgo')!==null){shSub='jadwal';renderSehat();window.scrollTo({top:0});return}
+  if((v=A('data-mp'))!==null){mpSel=v;renderSehat();return}
+  if((v=A('data-meal'))!==null){const i=+v,d=dStr(Date.now()),id='n_'+a.id+'_mp_'+d+'_'+i;nTog(id,{id:id,bayi:a.id,k:'mpasi',d:d,i:i,t:Date.now()});return}
+  if((v=A('data-jmo'))!==null){jMo+=+v;renderSehat();return}
+  if((v=A('data-jday'))!==null){jDay=v;skipKeep=true;renderSehat();return}
+  if((v=A('data-jtp'))!==null){jf.tp=v;jf.sel=[];renderSehat();return}
+  if((v=A('data-jvac'))!==null){const i=+v;jf.sel=jf.sel.includes(i)?jf.sel.filter(q=>q!==i):jf.sel.concat([i]);renderSehat();return}
+  if(A('data-jrep')!==null){jf.rep=!jf.rep;renderSehat();return}
+  if((v=A('data-jplan'))!==null){const m=+v;jf={tp:'imunisasi',sel:IMUN.map((q,i)=>i).filter(i=>IMUN[i][0]===m&&!notes.some(n=>n.id==='n_'+a.id+'_im_'+i)),rep:false};jDay=ymd(addMo(a.lahir,m));jEdit='';skipKeep=true;renderSehat();const f=$('jform');if(f)f.scrollIntoView({block:'start'});return}
+  if((v=A('data-jedit'))!==null){const n=jAll().find(q=>q.id===v);if(n){jEdit=v;jFormSet(n);jDay=ymd(n.t);skipKeep=true;renderSehat();const f=$('jform');if(f)f.scrollIntoView({block:'start'})}return}
+  if(A('data-jcancel')!==null){jEdit='';skipKeep=true;renderSehat();return}
+  if((v=A('data-jdone'))!==null){const n=notes.find(q=>q.id===v)||jAll().find(q=>q.id===v);if(!n)return;const nowDone=!n.done;
+    nPut(Object.assign({},n,{done:nowDone}));
+    if(nowDone&&n.tp==='imunisasi')(n.imi||[]).forEach(i=>{const id='n_'+a.id+'_im_'+i;if(!nHas(id))nPut({id:id,bayi:a.id,k:'imun',i:i,t:Math.min(n.t,Date.now())})});
+    return}
+  if((v=A('data-jdel'))!==null){nDrop(v);if(jEdit===v)jEdit='';return}
+  if((v=A('data-jics'))!==null){const e=jEvents(dayStart(Date.now())-30*864e5,Date.now()+400*864e5).find(q=>q.id===v);if(e)icsSave('jadwal-'+JT[e.tp][0].toLowerCase()+'.ics',[jEventIcs(a,e)]).then(ok=>shMsg(ok?'File kalender diunduh. Buka file itu di HP untuk menambahkannya.':'Unduhan tidak bisa dimulai dari sini.'));return}
+  if(A('data-jold')!==null){jOld=!jOld;renderSehat();return}
+  if(A('data-jmore')!==null){jMore=!jMore;renderSehat();return}
+  if((v=A('data-pc'))!==null){const n=new Date(),ym=n.getFullYear()+pad(n.getMonth()+1),id='n_'+a.id+'_pc_'+ym+'_'+v;nTog(id,{id:id,bayi:a.id,k:'pc',m:ym,c:v,t:Date.now()});return}
+  if((v=A('data-kdel'))!==null){nDrop(v);return}
+  if((v=A('data-act'))!==null){
+    if(v==='kelas'){const d=$('kdate').value;if(!d)return;const ms=new Date(d+'T12:00').getTime();nPut({id:'n_'+a.id+'_kl_'+dStr(ms),bayi:a.id,k:'kelas',t:ms});shMsg('Kehadiran dicatat.')}
+    else if(v==='jsave')jSave(a);
+    else if(v==='jics-all'){const t0=dayStart(Date.now()),seen=new Set(),evs=[];jEvents(t0,t0+400*864e5).forEach(e=>{if(e.done)return;if(e.rep){if(seen.has(e.id))return;seen.add(e.id)}evs.push(jEventIcs(a,e))});
+      if(!evs.length){shMsg('Belum ada jadwal.');return}
+      icsSave('jadwal-'+a.nama.replace(/[^A-Za-z0-9]+/g,'-')+'.ics',evs).then(ok=>shMsg(ok?'File kalender diunduh. Buka file itu di HP untuk menambahkannya.':'Unduhan tidak bisa dimulai dari sini.'))}
+    else if(v==='ics-imun'){const g={};IMUN.forEach((q,i)=>{if(q[0]>=Math.floor(curAge(a))&&!nHas('n_'+a.id+'_im_'+i))(g[q[0]]=g[q[0]]||[]).push(q[1])});
+      const evs=Object.keys(g).map(m=>icsEvent('imun-'+a.id+'-'+m,addMo(a.lahir,+m),'Imunisasi '+a.nama+' usia '+m+' bulan',g[m].join(', ')+'. Cek jadwal ke bidan atau Puskesmas.'));
+      if(!evs.length){shMsg('Semua imunisasi sudah tercatat.');return}
+      icsSave('jadwal-imunisasi-'+a.nama.replace(/[^A-Za-z0-9]+/g,'-')+'.ics',evs).then(ok=>shMsg(ok?'File kalender diunduh. Buka file itu di HP untuk menambahkannya.':'Unduhan tidak bisa dimulai dari sini.'))}
+    return}
+}
+function shChange(ev){
+  const a=active();if(!a)return;const t=ev.target;
+  let d=t.closest('[data-imd]');
+  if(d){if(!d.value)return;const ms=new Date(d.value+'T12:00').getTime();if(ms>Date.now()+864e5){shMsg('Tanggal tidak boleh di masa depan.');return}const i=+d.dataset.imd,old=notes.find(n=>n.id==='n_'+a.id+'_im_'+i);d.blur();nPut(Object.assign({id:'n_'+a.id+'_im_'+i,bayi:a.id,k:'imun',i:i},old||{},{t:ms}));return}
+  d=t.closest('[data-imrxin]');
+  if(d){const i=+d.dataset.imrxin,old=notes.find(n=>n.id==='n_'+a.id+'_im_'+i);if(old){imRx='';d.blur();nPut(Object.assign({},old,{rx:d.value.trim().slice(0,80)}))}return}
+  d=t.closest('[data-jres]');
+  if(d){const n=notes.find(q=>q.id===d.dataset.jres);if(n){d.blur();nPut(Object.assign({},n,{res:d.value.trim().slice(0,120)}))}return}
+}
+/* ---- Kepala dan LiLA ---- */
+function lilaZone(cm,m){
+  if(m<6)return cm<10?['Berisiko hambatan pertumbuhan','warn']:cm>=11?['Pertumbuhan baik','ok']:['Pantau, tanyakan ke tenaga kesehatan','warn'];
+  return cm<11.5?['Gizi buruk, periksakan segera','bad']:cm<12.5?['Gizi kurang, periksakan','warn']:['Gizi baik','ok'];
+}
+function lingChart(L,ref){
+  if(L.length<2)return '';
+  const W=320,H=120,ml=34,mr=10,mt=10,mb=22,t0=L[0].t,t1=L[L.length-1].t,vs=L.map(n=>n.cm).concat(ref?[ref]:[]),mn=Math.floor(Math.min.apply(null,vs)-.5),mx=Math.ceil(Math.max.apply(null,vs)+.5);
+  const X=t=>ml+(t1===t0?.5:(t-t0)/(t1-t0))*(W-ml-mr),Y=v=>mt+(1-(v-mn)/(mx-mn))*(H-mt-mb);
+  let g='';for(let v=mn;v<=mx;v+=(mx-mn>6?2:1))g+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" style="stroke:var(--line)"/><text x="'+(ml-5)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="10" style="fill:var(--mute)">'+v+'</text>';
+  if(ref)g+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(ref).toFixed(1)+'" y2="'+Y(ref).toFixed(1)+'" stroke="#d9446b" stroke-dasharray="4 3"/><text x="'+(W-mr)+'" y="'+(Y(ref)-3).toFixed(1)+'" text-anchor="end" font-size="9" fill="#d9446b">'+ref+' cm</text>';
+  g+='<polyline points="'+L.map(n=>X(n.t).toFixed(1)+','+Y(n.cm).toFixed(1)).join(' ')+'" fill="none" stroke-width="3" stroke-linejoin="round" style="stroke:var(--prh)"/>'+L.map(n=>'<circle cx="'+X(n.t).toFixed(1)+'" cy="'+Y(n.cm).toFixed(1)+'" r="4.5" stroke-width="3" style="fill:var(--card);stroke:var(--prh)"/>').join('')
+   +'<text x="'+ml+'" y="'+(H-6)+'" font-size="10" style="fill:var(--mute)">'+shortDate(t0)+'</text><text x="'+(W-mr)+'" y="'+(H-6)+'" text-anchor="end" font-size="10" style="fill:var(--mute)">'+shortDate(t1)+'</text>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafik perkembangan"><title>Grafik perkembangan</title>'+g+'</svg>';
+}
+function renderCV(){
+  const el=$('cvbody');if(!el)return;const a=active();if(!a){el.innerHTML='';return}
+  const sec=(k,title,hint)=>{
+    const L=myN(k).sort((x,y)=>x.t-y.t),D=[...L].reverse(),l=D[0],p=D[1],z=l&&k==='lila'?lilaZone(l.cm,ageM(a.lahir,l.t)):null;
+    return '<div class="card"><h2>Riwayat '+title+'</h2>'+(l?'<div class="wbig">'+nf2(l.cm,1)+' <small style="font-size:1rem">cm</small></div><div class="sub" style="margin:0">'+fullDate(l.t)+(p?' · '+(l.cm>=p.cm?'naik ':'turun ')+nf2(Math.abs(l.cm-p.cm),1)+' cm dari sebelumnya':'')+'</div>'+(z?'<div style="margin-top:8px"><span class="badge" style="background:'+(z[1]==='ok'?'var(--prh-s);color:var(--prh)':z[1]==='bad'?'var(--dbf-s);color:var(--dbf)':'#fff3cf;color:#8a5a00')+'">'+z[0]+'</span></div>':''):'<div class="empty">Belum ada catatan. Catat di tab Catat, pilihan Lingkar.</div>')
+     +(l?lingChart(L,k==='lila'?(ageM(a.lahir,l.t)>=6?11.5:0):0):'')
+     +D.slice(0,10).map((n,i)=>{const q=D[i+1];return '<div class="srow"><span>'+fullDate(n.t)+'</span><b>'+nf2(n.cm,1)+' cm'+(q?' <small style="color:var(--mute)">'+(n.cm>=q.cm?'+':'−')+nf2(Math.abs(n.cm-q.cm),1)+'</small>':'')+' <button type="button" class="link" data-cvd="'+esc(n.id)+'">Hapus</button></b></div>'}).join('')
+     +(l?'<p class="sub">'+hint+'</p>':'')+'</div>'};
+  el.innerHTML='<div class="lk"><button type="button" class="chip" data-lk="lila" aria-pressed="'+(lingK==='lila')+'">LiLA</button><button type="button" class="chip" data-lk="kepala" aria-pressed="'+(lingK==='kepala')+'">Lingkar kepala</button></div>'+(lingK==='lila'?sec('lila','lingkar lengan atas (LiLA)','Buku KIA: anak 6–59 bulan diukur LiLA tiap bulan di Posyandu. Garis merah: batas 11,5 cm, di bawahnya perlu pemeriksaan lanjutan.'):sec('kepala','lingkar kepala','Bandingkan dengan kurva lingkar kepala di Buku KIA bersama tenaga kesehatan.'));
+}
+function cvSave(k){
+  const a=active();if(!a)return;const v=Number(String($('cv-'+k).value).replace(',','.')),d=$('cd-'+k).value,lim=k==='kepala'?[25,60]:[5,25];
+  if(!(v>=lim[0]&&v<=lim[1])||!d){const m=$('lingmsg');if(m){m.textContent='Isi angka antara '+lim[0]+' dan '+lim[1]+' cm dan tanggalnya.';setTimeout(()=>{m.textContent=''},3500)}return}
+  const ms=new Date(d+'T12:00').getTime();nPut({id:'n_'+a.id+'_'+(k==='kepala'?'kp':'ll')+'_'+dStr(ms),bayi:a.id,k:k,t:ms,cm:Math.round(v*10)/10});$('cv-'+k).value='';
+  const m=$('lingmsg');if(m){m.textContent=(k==='kepala'?'Lingkar kepala':'LiLA')+' tersimpan.';setTimeout(()=>{m.textContent=''},3000)}
+}
+let lingK='lila';
+function setLK(v){lingK=v;['lila','kepala'].forEach(k=>{const c=$('lc-'+k);if(c)c.classList.toggle('hide',k!==v)});document.querySelectorAll('[data-lk]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lk===v)));renderCV()}
+function cvEv(ev){const l=ev.target.closest('[data-lk]');if(l){setLK(l.dataset.lk);return}const x=ev.target.closest('[data-cvd]');if(x)nDrop(x.dataset.cvd)}
+function note2(m){status(m);setTimeout(()=>status(''),3000)}
+function cvDoc(a){
+  const f=(k,t)=>{const L=myN(k).sort((x,y)=>y.t-x.t).slice(0,12);return '<h2>'+t+'</h2><table><tr><th>Tanggal</th><th>Ukuran</th></tr>'+(L.map(n=>'<tr><td>'+fullDate(n.t)+'</td><td>'+nf2(n.cm,1)+' cm</td></tr>').join('')||'<tr><td colspan="2"><small>Belum ada data</small></td></tr>')+'</table>'};
+  return f('kepala','Lingkar kepala')+f('lila','Lingkar lengan atas (LiLA)');
+}
+function imunDoc(a){
+  const D=new Map(myN('imun').map(n=>[n.i,n])),am=curAge(a);
+  const rows=IMUN.map((x,i)=>[x,i]).filter(q=>D.has(q[1])||q[0][0]<=am).map(q=>{const n=D.get(q[1]);return '<tr><td>'+esc(q[0][1])+'</td><td>'+(n?fullDate(n.t)+(n.rx?'<br><small>Reaksi: '+esc(n.rx)+'</small>':''):'<small>belum dicatat</small>')+'</td></tr>'}).join('');
+  return '<h2>Imunisasi</h2><table><tr><th>Vaksin</th><th>Tanggal diberikan</th></tr>'+rows+'</table>';
+}
+function dokterDoc(a){
+  const L=jAll().filter(n=>n.tp==='dokter'&&(n.done||n.res)).sort((x,y)=>y.t-x.t).slice(0,8);if(!L.length)return '';
+  return '<h2>Pemeriksaan dokter</h2><table><tr><th>Tanggal</th><th>Dokter dan keperluan</th><th>Hasil</th></tr>'+L.map(n=>'<tr><td>'+fullDate(n.t)+'</td><td>'+esc(jTitle(n))+'</td><td>'+esc(n.res||'')+'</td></tr>').join('')+'</table>';
+}
+$('linginput').onclick=ev=>{const l=ev.target.closest('[data-lk]');if(l){setLK(l.dataset.lk);return}const b=ev.target.closest('[data-cvs]');if(b)cvSave(b.dataset.cvs)};setLK('lila');
+$('jrgo').onclick=()=>{shSub='jadwal';tab('sehat');renderSehat();window.scrollTo({top:0})};
+mkChips($('skind'),[['Cadangkan',0],['Bagikan',1]],v=>{sKind=v;renderSet()});
+function renderSet(){mark($('skind'),sKind);$('s-cad').classList.toggle('hide',sKind!==0);$('s-bag').classList.toggle('hide',sKind!==1)}
+mkChips($('shsub'),SHT.map(x=>[x[1],x[0]]),v=>{shSub=v;renderSehat()});
+$('shbody').onclick=shEv;
+$('shbody').onchange=shChange;
+$('cvbody').onclick=cvEv;
+
 function pickBaby(id){activeId=id;msSel=-1;ls('bayi_aktif',id);repDirty=false;renderAll();drawReport(true)}
 
 /* ---------- formulir ---------- */
@@ -634,10 +1100,12 @@ window.addEventListener('resize',setHH);window.addEventListener('load',setHH);
 if(window.ResizeObserver&&$('top'))new ResizeObserver(setHH).observe($('top'));
 setHH();
 function tab(w){
-  ['catat','riwayat','tonggak','bagikan','profil'].forEach(x=>{$('p-'+x).classList.toggle('hide',w!==x);$('tab-'+x).setAttribute('aria-pressed',w===x)});
+  if(w!=='bagikan')lastTab=w;
+  document.body.classList.toggle('on-profil',w==='profil');if(typeof bmenu==='function')bmenu(false);document.body.classList.toggle('slim',w==='riwayat'||w==='sehat'||w==='bagikan');
+  ['catat','riwayat','sehat','bagikan','profil'].forEach(x=>{$('p-'+x).classList.toggle('hide',w!==x);const b=$('tab-'+x);if(b)b.setAttribute('aria-pressed',w===x)});
   try{window.scrollTo(0,0)}catch(e){}
 }
-$('tab-catat').onclick=()=>tab('catat');$('tab-riwayat').onclick=()=>tab('riwayat');$('tab-bagikan').onclick=()=>tab('bagikan');$('tab-profil').onclick=()=>tab('profil');$('tab-tonggak').onclick=()=>tab('tonggak');$('gotoprof').onclick=()=>tab('profil');
+$('tab-catat').onclick=()=>tab('catat');$('tab-riwayat').onclick=()=>tab('riwayat');$('gear').onclick=()=>tab('bagikan');$('atback').onclick=()=>tab(lastTab);$('tab-profil').onclick=()=>tab('profil');$('tab-sehat').onclick=()=>tab('sehat');$('gotoprof').onclick=()=>tab('profil');
 
 let snT;
 function snack(msg,fn){
@@ -727,11 +1195,20 @@ function openForm(id){
 function closeForm(){editId=null;$('pfform').classList.add('hide')}
 $('pfadd').onclick=()=>openForm(null);
 $('pfcancel').onclick=closeForm;
-$('proflist').onclick=ev=>{
-  const b=ev.target.closest('button');if(!b)return;
-  if(b.dataset.pick)pickBaby(b.dataset.pick);
-  else if(b.dataset.edit)openForm(b.dataset.edit);
-};
+function bmenu(open){const m=$('bmenu');m.classList.toggle('hide',!open);$('bsel').setAttribute('aria-expanded',String(open))}
+function goForm(id){bmenu(false);tab('profil');openForm(id);const f=$('pfform');if(f&&f.scrollIntoView)f.scrollIntoView({block:'center'})}
+document.addEventListener('click',ev=>{
+  const t=ev.target;
+  if(t.closest('#bsel')){bmenu($('bmenu').classList.contains('hide'));return}
+  const b=t.closest('#hero [data-pick],#hero [data-edit],#hero [data-addbaby]');
+  if(b){if(b.dataset.pick){pickBaby(b.dataset.pick);bmenu(false)}else if(b.dataset.edit)goForm(b.dataset.edit);else goForm(null);return}
+  if(t.closest('#hcat')){tab('catat');return}
+  if(t.closest('#hedit')){if(activeId)goForm(activeId);return}
+  const q=t.closest('[data-qa]');
+  if(q){const k=q.dataset.qa;if(k==='riw')tab('riwayat');else{shSub=k==='imun'?'imun':k==='jad'?'jadwal':'tonggak';tab('sehat');renderSehat()}return}
+  if(!t.closest('#bmenu'))bmenu(false);
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')bmenu(false)});
 $('pfsave').onclick=async()=>{
   const nama=$('pfnama').value.trim().slice(0,30),lahir=$('pflahir').value,raw=$('pfbb').value;
   if(!nama){pmsg('Isi nama dulu.');return}
@@ -757,7 +1234,7 @@ $('pfdel').onclick=async()=>{
   const ids=entries.filter(e=>ownerOf(e)===p.id).map(e=>e.id),pe=entries,pp=profiles,pw=rawW,wids=rawW.filter(w=>w.bayi===p.id).map(w=>w.id),ph=rawH,hids=rawH.filter(h=>h.bayi===p.id).map(h=>h.id),pm=miles,mids=miles.filter(m=>m.bayi===p.id).map(m=>m.id);
   const rest=entries.filter(e=>ownerOf(e)!==p.id);
   setProfiles(profiles.filter(x=>x.id!==p.id));setEntries(rest);setWeights(rawW.filter(w=>w.bayi!==p.id));setHeights(rawH.filter(h=>h.bayi!==p.id));setMiles(miles.filter(m=>m.bayi!==p.id));closeForm();
-  try{await store.delProfile(p.id,ids,wids,hids,mids)}
+  try{const nids=notes.filter(n=>n.bayi===p.id).map(n=>n.id);setNotes(notes.filter(n=>n.bayi!==p.id));await store.delProfile(p.id,ids,wids,hids,mids);for(const x of nids)await store.delNote(x)}
   catch(e){setProfiles(pp);setEntries(pe);setWeights(pw);setHeights(ph);setMiles(pm);openForm(p.id);pmsg('Gagal menghapus profil. Coba lagi.')}
 };
 
@@ -772,6 +1249,36 @@ function whoAt(jk,m){
   return t[i].map((v,k)=>v+(t[i+1][k]-v)*f);
 }
 function nf2(x,d){return Number(x).toLocaleString('id-ID',{maximumFractionDigits:d})}
+
+function kmsCur(jk,m){const r=whoAt(jk,m);if(!r)return null;const sl=(r[2]-r[0])/1.881,su=(r[4]-r[2])/1.881;return {m3:r[2]-3*sl,m2:r[2]-2*sl,md:r[2],p1:r[2]+su,p2:r[2]+2*su,p3:r[2]+3*su}}
+function kmsZone(c,v){return v<c.m3?['Berat badan sangat kurang','r']:v<c.m2?['Berat badan kurang','y']:v<=c.p1?['Berat badan normal','g']:['Risiko berat badan lebih','y']}
+function drawKms(L,a,box){
+  if(!a||!a.jk||!a.lahir){box.innerHTML='<div class="empty">Isi jenis kelamin di tab Profil untuk memakai grafik KMS.</div>';return}
+  const pts=L.map(w=>({m:ageM(a.lahir,w.t),kg:w.kg,t:w.t})).filter(p=>p.m>=0&&p.m<=24);
+  if(!pts.length){box.innerHTML='<div class="empty">Grafik KMS tersedia untuk usia 0 sampai 24 bulan. Catat berat untuk mulai.</div>';return}
+  const maxM=Math.max(6,Math.min(24,Math.ceil(Math.max.apply(null,pts.map(p=>p.m)))+2)),W=320,H=230,ml=34,mr=30,mt=12,mb=28,N=maxM*2;
+  const cs=[];for(let i=0;i<=N;i++){const m=i/2;cs.push([m,kmsCur(a.jk,m)])}
+  const y0=Math.max(0,Math.floor(Math.min(cs[0][1].m3,Math.min.apply(null,pts.map(p=>p.kg)))-.5)),y1=Math.ceil(Math.max(cs[N][1].p3,Math.max.apply(null,pts.map(p=>p.kg)))+.5);
+  const X=m=>ml+m/maxM*(W-ml-mr),Y=v=>mt+(1-(v-y0)/(y1-y0))*(H-mt-mb);
+  const line=k=>cs.map(c=>X(c[0]).toFixed(1)+','+Y(c[1][k]).toFixed(1)).join(' ');
+  const band=(lo,hi)=>cs.map(c=>X(c[0]).toFixed(1)+','+Y(c[1][hi]).toFixed(1)).join(' ')+' '+cs.slice().reverse().map(c=>X(c[0]).toFixed(1)+','+Y(c[1][lo]).toFixed(1)).join(' ');
+  const top=cs.map(c=>({m:c[0],p3:c[1].p3}));
+  let g='<rect x="'+ml+'" y="'+mt+'" width="'+(W-ml-mr)+'" height="'+(H-mt-mb)+'" fill="#f4c7be" opacity=".75"/>';
+  g+='<polygon points="'+cs.map(c=>X(c[0]).toFixed(1)+','+Y(c[1].p3).toFixed(1)).join(' ')+' '+cs.slice().reverse().map(c=>X(c[0]).toFixed(1)+','+Y(c[1].m3).toFixed(1)).join(' ')+'" fill="#fbe29a" opacity=".85"/>';
+  g+='<polygon points="'+band('m2','p1')+'" fill="#bfe6cf" opacity=".9"/>';
+  g+='<rect x="'+ml+'" y="'+mt+'" width="'+(W-ml-mr)+'" height="'+(Y(cs[0][1].p3)-mt)+'" fill="none"/>';
+  for(let v=y0;v<=y1;v+=(y1-y0>10?2:1)){g+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'" stroke="#00000014"/><text x="'+(ml-5)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end" font-size="10" style="fill:var(--mute)">'+v+'</text>'}
+  for(let m=0;m<=maxM;m+=(maxM>12?6:maxM>6?2:1)){g+='<text x="'+X(m).toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" font-size="10" style="fill:var(--mute)">'+m+' bln</text>'}
+  g+='<polyline points="'+line('md')+'" fill="none" stroke="#1f9a63" stroke-width="1.5" stroke-dasharray="4 3"/>';
+  [['m3','−3'],['m2','−2'],['p1','+1'],['p2','+2'],['p3','+3']].forEach(([k,t])=>{g+='<polyline points="'+line(k)+'" fill="none" stroke="#7a6a55" stroke-width="1"/><text x="'+(W-mr+3)+'" y="'+(Y(cs[N][1][k])+3).toFixed(1)+'" font-size="9" style="fill:var(--mute)">'+t+'</text>'});
+  if(pts.length>1)g+='<polyline points="'+pts.map(p=>X(p.m).toFixed(1)+','+Y(p.kg).toFixed(1)).join(' ')+'" fill="none" stroke-width="3" stroke-linejoin="round" style="stroke:var(--ink)"/>';
+  pts.forEach((p,i)=>{g+='<circle cx="'+X(p.m).toFixed(1)+'" cy="'+Y(p.kg).toFixed(1)+'" r="'+(i===pts.length-1?6:4.5)+'" stroke-width="3" style="fill:var(--card);stroke:var(--ink)"/>'});
+  const last=pts[pts.length-1],prev=pts[pts.length-2],z=kmsZone(kmsCur(a.jk,last.m),last.kg),zc=z[1]==='g'?'var(--prh)':z[1]==='r'?'var(--dbf)':'#8a5a00';
+  const nt=prev?(last.kg>prev.kg?'<b>N</b> (naik)':'<b>T</b> (tidak naik)'):'';
+  box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafik KMS berat badan menurut umur"><title>Grafik KMS</title>'+g+'</svg>'
+   +'<p class="sub" style="margin:8px 0 0;color:var(--ink)">Berat terakhir '+kg(last.kg)+' pada usia '+nf2(last.m,1)+' bulan: <b style="color:'+zc+'">'+z[0]+'</b>.'+(nt?' Dibanding penimbangan sebelumnya: '+nt+'.':'')+'</p>'
+   +'<p class="sub">Klasifikasi seperti di Buku KIA hal. 133: sangat kurang (di bawah −3 SD), kurang (−3 sampai −2), normal (−2 sampai +1), risiko lebih (di atas +1). Garis putus hijau: median. Garis dihitung dari tabel WHO yang ada di aplikasi, jadi hanya perkiraan. Kalau berat tidak naik, bawa ke Posyandu atau Puskesmas.</p>';
+}
 function refNote(L,a){
   const el=$('wrefnote');
   if(!a||!L.length){el.textContent='';return}
@@ -930,10 +1437,12 @@ function planBackup(c){
   const H=new Map(rawH.filter(o=>!dropH.includes(o.id)).map(h=>[h.id,h]));inH.forEach(h=>H.set(h.id,h));
   const inM=(c.m||[]).filter(m=>msValid(m.key)).map(m=>{const b=rb(m.bayi);return {id:mid(b,m.key),bayi:b,key:m.key,t:m.t}});
   const M=new Map(miles.map(m=>[m.id,m]));let newM=0;inM.forEach(m=>{if(!M.has(m.id)){newM++;M.set(m.id,m)}});
+  const NM=new Map(notes.map(n=>[n.id,n]));let newN=0;const inN=[];
+  (c.n||[]).forEach(r=>{const b=rb(r.bayi),pre='n_'+r.bayi+'_',n=Object.assign({},r,{bayi:b,id:r.id.startsWith(pre)?'n_'+b+'_'+r.id.slice(pre.length):r.id});if(!NM.has(n.id)){newN++;NM.set(n.id,n);inN.push(n)}});
   const E=new Map(entries.map(e=>[e.id,e]));inE.forEach(e=>E.set(e.id,e));
   const W=new Map(rawW.filter(o=>!drop.includes(o.id)).map(w=>[w.id,w]));inW.forEach(w=>W.set(w.id,w));
   const P=profiles.map(p=>mergeP.find(m=>m.id===p.id)||p).concat(newP);
-  return {P:P,E:[...E.values()],W:[...W.values()],inE:inE,inW:inW,drop:drop,saveP:mergeP.concat(newP),H:[...H.values()],inH:inH,dropH:dropH,babies:[...new Set(inW.map(w=>w.bayi))],babiesH:[...new Set(inH.map(h=>h.bayi))],stats:{e:newE,w:chW,h:chH,p:newP.length,m:newM},M:[...M.values()],inM:inM};
+  return {P:P,E:[...E.values()],W:[...W.values()],inE:inE,inW:inW,drop:drop,saveP:mergeP.concat(newP),H:[...H.values()],inH:inH,dropH:dropH,babies:[...new Set(inW.map(w=>w.bayi))],babiesH:[...new Set(inH.map(h=>h.bayi))],stats:{e:newE,w:chW,h:chH,p:newP.length,m:newM,n:newN},M:[...M.values()],inM:inM,N:[...NM.values()],inN:inN};
 }
 function statText(s){
   const a=[];
@@ -942,25 +1451,27 @@ function statText(s){
   if(s.h)a.push(s.h+' catatan tinggi (baru atau diperbarui)');
   if(s.p)a.push(s.p+' profil baru');
   if(s.m)a.push(s.m+' tonggak baru');
+  if(s.n)a.push(s.n+' catatan kesehatan baru (imunisasi, jadwal, lingkar, dll.)');
   return a.join(', ');
 }
 async function applyPlan(pl){
-  const pe=entries,pp=profiles,pw=rawW,ph=rawH,pm=miles;
-  setProfiles(pl.P);setEntries(pl.E);setWeights(pl.W);setHeights(pl.H);setMiles(pl.M);
+  const pe=entries,pp=profiles,pw=rawW,ph=rawH,pm=miles,pn=notes;
+  setProfiles(pl.P);setEntries(pl.E);setWeights(pl.W);setHeights(pl.H);setMiles(pl.M);setNotes(pl.N);
   bkm('Menyimpan...');
   try{
     if(typeof store.bulk==='function')await store.bulk();
     else{for(const x of pl.saveP)await store.saveProfile(x);for(const x of pl.inE)await store.add(x);for(const id of pl.drop)await store.delWeight(id);for(const x of pl.inW)await store.saveWeight(x);for(const id of pl.dropH)await store.delHeight(id);for(const x of pl.inH)await store.saveHeight(x);for(const x of pl.inM)await store.saveMile(x)}
+    for(const x of pl.inN)await store.saveNote(x);
     for(const b of pl.babies)await syncBB(b);
     for(const b of pl.babiesH)await syncTB(b);
     bkm('Pemulihan selesai: '+(statText(pl.stats)||'tidak ada data baru')+'.');
-  }catch(e){setProfiles(pp);setEntries(pe);setWeights(pw);setHeights(ph);setMiles(pm);bkm('Gagal memulihkan ('+((e&&e.message)||'tidak diketahui')+').')}
+  }catch(e){setProfiles(pp);setEntries(pe);setWeights(pw);setHeights(ph);setMiles(pm);setNotes(pn);bkm('Gagal memulihkan ('+((e&&e.message)||'tidak diketahui')+').')}
 }
 async function restoreC(c){
-  if(!c||(!c.e.length&&!c.p.length&&!c.w.length&&!c.h.length&&!(c.m||[]).length)){bkm('File kosong atau formatnya tidak dikenali. Pakai file Excel (.xlsx) atau CSV hasil unduhan aplikasi ini.');return}
+  if(!c||(!c.e.length&&!c.p.length&&!c.w.length&&!c.h.length&&!(c.m||[]).length&&!(c.n||[]).length)){bkm('File kosong atau formatnya tidak dikenali. Pakai file Excel (.xlsx) atau CSV hasil unduhan aplikasi ini.');return}
   const pl=planBackup(c),s=pl.stats;
   const sk=c.skipped?' ('+c.skipped+' baris dilewati karena tidak lengkap)':'';
-  if(!s.e&&!s.w&&!s.p&&!s.h&&!s.m){bkm('Tidak ada data baru di file ini. Semuanya sudah ada di perangkat ini.'+sk);return}
+  if(!s.e&&!s.w&&!s.p&&!s.h&&!s.m&&!s.n){bkm('Tidak ada data baru di file ini. Semuanya sudah ada di perangkat ini.'+sk);return}
   if(!confirm('Pulihkan data? Ditemukan '+statText(s)+'.'+sk+' Data yang sudah ada tidak dihapus.'))return;
   await applyPlan(pl);
 }
@@ -1093,8 +1604,8 @@ function renderHeight(){
     return '<div class="row"><span class="t" style="min-width:104px">'+fullDate(w.t)+'</span><span class="n">'+cmTxt(w.cm)+(p?'<small>'+trendTxt(w.cm-p.cm,'cm')+'</small>':'')+(w.cat?'<small>'+esc(w.cat)+'</small>':'')+'</span><button type="button" data-hdel="'+esc(w.id)+'" aria-label="Hapus tinggi '+cmTxt(w.cm)+'">Hapus</button></div>';
   }).join('')||'<div class="empty">Belum ada catatan tinggi.</div>';
 }
-mkChips($('ckind'),[['Minum',0],['Berat',1],['Tinggi',2]],v=>{cKind=v;renderAll()});
-mkChips($('rkind'),[['Minum',0],['Berat',1],['Tinggi',2],['Ringkasan',3]],v=>{rKind=v;renderAll()});
+mkChips($('ckind'),[['Minum',0],['Berat',1],['Tinggi',2],['Lingkar',3]],v=>{cKind=v;renderAll()});
+mkChips($('rkind'),[['Minum',0],['Berat',1],['Tinggi',2],['Lingkar',3]],v=>{rKind=v;renderAll()});
 $('cgoto').onclick=()=>tab('profil');
 function renderHdr(){
 }
@@ -1117,14 +1628,15 @@ function renderKinds(){
   const a=active();
   mark($('ckind'),cKind);mark($('rkind'),rKind);
   $('cminum').classList.toggle('hide',cKind!==0);
-  $('winput').classList.toggle('hide',!a||cKind!==1);$('hinput').classList.toggle('hide',!a||cKind!==2);
+  $('winput').classList.toggle('hide',!a||cKind!==1);$('hinput').classList.toggle('hide',!a||cKind!==2);$('linginput').classList.toggle('hide',!a||cKind!==3);{const d=$('cd-lila');if(d&&!d.value){const t=todayStr();d.value=t;d.max=t;$('cd-kepala').value=t;$('cd-kepala').max=t}}
   $('cnone').classList.toggle('hide',!!a||cKind===0);
   $('rminum').classList.toggle('hide',rKind!==0);
-  $('wview').classList.toggle('hide',!a||rKind!==1);$('hview').classList.toggle('hide',!a||rKind!==2);
-  $('rsum').classList.toggle('hide',rKind!==3);
+  $('wview').classList.toggle('hide',!a||rKind!==1);$('hview').classList.toggle('hide',!a||rKind!==2);$('cview').classList.toggle('hide',!a||rKind!==3);
   $('wnone').classList.toggle('hide',!!a||rKind===0);
   $('gremind').classList.toggle('hide',!a||(rKind!==1&&rKind!==2));
+  if(rKind===3)renderCV();
 }
+mkChips($('wmode'),[['Grafik WHO','who'],['Grafik KMS','kms']],v=>{wMode=v;renderWeight()});
 mkChips($('hchips'),[['30 hari',30],['90 hari',90],['Semua',0]],v=>{hRange=v;renderHeight()});
 mkChips($('hrefchip'),[['Garis acuan WHO',1]],()=>{hRef=!hRef;renderHeight()});
 function hbase(){const L=myH();return Number($('hcm').value)||(L.length?L[L.length-1].cm:(active()&&active().tb)||0)}
@@ -1192,7 +1704,7 @@ function renderAlerts(){
   }
   if(!m.length)m.push(['g','Tidak ada hal yang perlu diperhatikan. Teruskan pemantauan rutin.']);
   m.sort((x,y)=>'ryg'.indexOf(x[0])-'ryg'.indexOf(y[0]));
-  const rk=$('rkind').lastChild;if(rk)rk.textContent='Ringkasan'+(m.some(x=>x[0]!=='g')?' •':'');
+  pdAl=m.filter(x=>x[0]!=='g').length;updPdot();
   $('alertlist').innerHTML=m.map(x=>'<div class="alrt"><span class="dot '+x[0]+'"></span><span>'+esc(x[1])+'</span></div>').join('');
   el.classList.remove('hide');
 }
@@ -1214,7 +1726,7 @@ function docBody(){
    +'<h2>Grafik berat badan</h2>'+b1.innerHTML+'<h2>Grafik tinggi badan</h2>'+b2.innerHTML
    +'<h2>Riwayat berat</h2><table><tr><th>Tanggal</th><th>Berat</th><th>Catatan</th></tr>'+rows(W,w=>kg(w.kg))+'</table>'
    +'<h2>Riwayat tinggi</h2><table><tr><th>Tanggal</th><th>Tinggi</th><th>Catatan</th></tr>'+rows(H,w=>cmTxt(w.cm))+'</table>'
-   +msDoc(a)
+   +msDoc(a)+imunDoc(a)+dokterDoc(a)+cvDoc(a)
    +'<h2>Minum 7 hari terakhir</h2><p>'+(days?'Rata-rata '+nf2(cnt/days,1)+' kali minum per hari, jumlah terukur '+Math.round(tot/days)+' ml per hari ('+days+' hari ada catatan). ASI langsung tidak terukur dalam ml.':'Belum ada catatan minum.')+'</p>'
    +'<p><small>Acuan: WHO Child Growth Standards (persentil 3, 15, 50, 85, 97). Laporan ini panduan untuk membantu diskusi dengan dokter atau bidan, bukan diagnosis.</small></p>';
 }
@@ -1235,7 +1747,8 @@ $('docdl').onclick=async()=>{
 /* ----- ekspor: Excel (.xlsx) dan CSV ----- */
 const XMIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 let bkScope='total';
-const TBLN=['Profil','Minum','Berat','Tinggi','Tonggak'];
+const TBLN=['Profil','Minum','Berat','Tinggi','Tonggak','Catatan'];
+const NK=['imun','jadwal','dokter','lila','kepala','kelas','mpasi','pc','posy','pref'];
 function umurBln(b,t){const p=profiles.find(x=>x.id===b);return p&&p.lahir?Math.round(ageM(p.lahir,t)*10)/10:''}
 function tables(){
   const asc=(x,y)=>x.t-y.t,nm=bayiNama;
@@ -1244,12 +1757,13 @@ function tables(){
     Minum:{head:['id','bayi_id','bayi','tanggal','jam','jenis','ml','waktu_ms'],rows:[...entries].sort(asc).map(e=>{const b=ownerOf(e);return [e.id,b,nm(b),ymd(e.t),hm(e.t).replace('.',':'),NAMES[e.type],e.ml||'',String(e.t)]})},
     Berat:{head:['id','bayi_id','bayi','tanggal','umur_bln','berat_kg','catatan'],rows:[...weights].sort(asc).map(w=>[w.id,w.bayi,nm(w.bayi),ymd(w.t),umurBln(w.bayi,w.t),w.kg,w.cat||''])},
     Tinggi:{head:['id','bayi_id','bayi','tanggal','umur_bln','tinggi_cm','catatan'],rows:[...heights].sort(asc).map(h=>[h.id,h.bayi,nm(h.bayi),ymd(h.t),umurBln(h.bayi,h.t),h.cm,h.cat||''])},
-    Tonggak:{head:['id','bayi_id','bayi','kunci','umur_bln','kelompok','tonggak','dicentang'],rows:[...miles].filter(m=>msValid(m.key)).sort(asc).map(m=>{const p=m.key.split('.').map(Number),A=MS.find(x=>x.mo===p[0]);return [m.id,m.bayi,nm(m.bayi),m.key,A.mo,MSDOM[p[1]][0],A.d[p[1]][p[2]],ymd(m.t)]})}
+    Tonggak:{head:['id','bayi_id','bayi','kunci','umur_bln','kelompok','tonggak','dicentang'],rows:[...miles].filter(m=>msValid(m.key)).sort(asc).map(m=>{if(m.key.startsWith('k.')){const q=m.key.split('.').map(Number),B=KIA[q[1]];return [m.id,m.bayi,nm(m.bayi),m.key,B[0],'Buku KIA',B[2][q[2]],ymd(m.t)]}const p=m.key.split('.').map(Number),A=MS.find(x=>x.mo===p[0]);return [m.id,m.bayi,nm(m.bayi),m.key,A.mo,MSDOM[p[1]][0],A.d[p[1]][p[2]],ymd(m.t)]})},
+    Catatan:{head:['id','bayi_id','bayi','jenis','tanggal','data_json'],rows:[...notes].sort(asc).map(n=>[n.id,n.bayi,nm(n.bayi),n.k,n.t?ymd(n.t):'',JSON.stringify(n)])}
   };
 }
 function bkNames(){return bkScope==='total'?TBLN:[bkScope]}
 function bkInfoText(){
-  const t=tables(),n=bkNames().map(k=>t[k].rows.length+' '+({Profil:'profil',Minum:'catatan minum',Berat:'catatan berat',Tinggi:'catatan tinggi',Tonggak:'tonggak tercentang'})[k]);
+  const t=tables(),n=bkNames().map(k=>t[k].rows.length+' '+({Profil:'profil',Minum:'catatan minum',Berat:'catatan berat',Tinggi:'catatan tinggi',Tonggak:'tonggak tercentang',Catatan:'catatan kesehatan'})[k]);
   return 'Isi file: '+n.join(', ')+'.';
 }
 function bkSummary(){mark($('bkscope'),bkScope);$('bkinfo').textContent=bkInfoText()}
@@ -1320,7 +1834,7 @@ async function bkExport(kind,share){
   if(ok)ls('minum-cadangan',String(Date.now()));
   bkm(ok?(share?'Berbagi langsung tidak tersedia di sini, jadi file diunduh: ':'File diunduh: ')+info:'Unduhan tidak bisa dimulai dari sini.');
 }
-mkChips($('bkscope'),[['Semua data','total'],['Profil','Profil'],['Minum','Minum'],['Berat','Berat'],['Tinggi','Tinggi'],['Tonggak','Tonggak']],v=>{bkScope=v;bkSummary()});
+mkChips($('bkscope'),[['Semua data','total'],['Profil','Profil'],['Minum','Minum'],['Berat','Berat'],['Tinggi','Tinggi'],['Tonggak','Tonggak'],['Kesehatan','Catatan']],v=>{bkScope=v;bkSummary()});
 $('bkxlsx').onclick=()=>bkExport('xlsx',false);
 $('bkcsv').onclick=()=>bkExport('csv',false);
 $('bkshare').onclick=()=>bkExport('xlsx',true);
@@ -1398,6 +1912,7 @@ function classify(o){
   if('berat_kg' in o)return 'Berat';
   if('tinggi_cm' in o)return 'Tinggi';
   if('kunci' in o)return 'Tonggak';
+  if('data_json' in o)return 'Catatan';
   if('nama' in o&&'lahir' in o)return 'Profil';
   return '';
 }
@@ -1415,7 +1930,7 @@ function xTime(v){
   const m=String(v==null?'':v).match(/(\d{1,2})[:.](\d{2})/);return m?pad(+m[1])+':'+m[2]:'';
 }
 function tablesToC(T0){
-  const c={e:[],p:[],w:[],h:[],m:[]},profs=[];let skipped=0;
+  const c={e:[],p:[],w:[],h:[],m:[],n:[]},profs=[];let skipped=0;
   (T0.Profil||[]).forEach(o=>{
     const nama=String(o.nama||'').trim().slice(0,30),lahir=xDate(o.lahir);
     if(!nama||!lahir){skipped++;return}
@@ -1447,6 +1962,12 @@ function tablesToC(T0){
     if(!b||!msValid(k)){skipped++;return}
     const d=xDate(o.dicentang);c.m.push({id:mid(b,k),bayi:b,key:k,t:d?new Date(d+'T12:00').getTime():Date.now()});
   });
+  (T0.Catatan||[]).forEach(o=>{
+    let j;try{j=JSON.parse(String(o.data_json||''))}catch(e){skipped++;return}
+    const b=who(o);
+    if(!j||typeof j!=='object'||!b||typeof j.id!=='string'||j.id.length>100||typeof j.k!=='string'||NK.indexOf(j.k)<0||String(o.data_json).length>1500||(j.t!=null&&!numOk(j.t,0,4e12))){skipped++;return}
+    c.n.push(Object.assign({},j,{bayi:b}));
+  });
   c.skipped=skipped;
   return c;
 }
@@ -1458,8 +1979,8 @@ async function readImport(f){
     return tablesToC(T0);
   }
   const txt=new TextDecoder('utf-8').decode(u8).replace(/^﻿/,'');
-  if(txt.trim()[0]==='{'){let o;try{o=JSON.parse(txt)}catch(e){return null}const c=cleanBackup(o);if(c){c.h=[];c.m=[]}return c}
-  const objs=toObjs(parseCSV(txt)),T0={Profil:[],Minum:[],Berat:[],Tinggi:[],Tonggak:[]};
+  if(txt.trim()[0]==='{'){let o;try{o=JSON.parse(txt)}catch(e){return null}const c=cleanBackup(o);if(c){c.h=[];c.m=[];c.n=[]}return c}
+  const objs=toObjs(parseCSV(txt)),T0={Profil:[],Minum:[],Berat:[],Tinggi:[],Tonggak:[],Catatan:[]};
   objs.forEach(o=>{
     const k=('data' in o)?(TBLN.find(t=>t.toLowerCase()===String(o.data).trim().toLowerCase())||''):classify(o);
     if(k)T0[k].push(o);
@@ -1539,6 +2060,7 @@ function renderWeight(){
   mark($('wchips'),wRange);
   wShown=wRange?L.filter(w=>w.t>=Date.now()-wRange*864e5):L;
   drawChart(wShown);refNote(L,a);mark($('wrefchip'),wRef?1:0);
+  {const k=wMode==='kms';mark($('wmode'),wMode);['wchips','wchart','wcap','wrefchip','wrefnote'].forEach(id=>$(id).classList.toggle('hide',k));$('kmsbox').classList.toggle('hide',!k);if(k)drawKms(L,a,$('kmsbox'))}
   $('wlist').innerHTML=[...L].reverse().map((w,i,arr)=>{
     const p=arr[i+1];
     return '<div class="row"><span class="t" style="min-width:104px">'+fullDate(w.t)+'</span><span class="n">'+kg(w.kg)+(p?'<small>'+delta(w.kg-p.kg)+'</small>':'')+(w.cat?'<small>'+esc(w.cat)+'</small>':'')+'</span><button type="button" data-wdel="'+esc(w.id)+'" aria-label="Hapus berat '+kg(w.kg)+'">Hapus</button></div>';
@@ -1614,7 +2136,7 @@ drawReport(true);
 
 /*DATA_START*/
 let booted=false;
-const KEYS={e:'minum-bayi',p:'minum-profil',w:'minum-berat',old:'minum-ukur',h:'minum-tinggi',m:'minum-tonggak'};
+const KEYS={e:'minum-bayi',p:'minum-profil',w:'minum-berat',old:'minum-ukur',h:'minum-tinggi',m:'minum-tonggak',n:'minum-catatan'};
 /* Simpan ganda: localStorage + IndexedDB. Jika salah satunya terhapus, yang lain memulihkan. */
 let idbP=null;
 function idb(){return idbP||(idbP=new Promise((res,rej)=>{try{const r=indexedDB.open('minum-bayi-db',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))}
@@ -1623,8 +2145,8 @@ function idbPut(v){return idb().then(db=>new Promise((res,rej)=>{const t=db.tran
 function persist(){
   if(!booted)return;
   const e=JSON.stringify(entries),p=JSON.stringify(profiles),w=JSON.stringify(rawW),h=JSON.stringify(rawH);
-  ls(KEYS.e,e);ls(KEYS.p,p);ls(KEYS.w,w);ls(KEYS.h,h);ls(KEYS.m,JSON.stringify(miles));
-  idbPut({v:3,saved:Date.now(),e:entries,p:profiles,w:rawW,h:rawH,m:miles}).catch(()=>{});
+  ls(KEYS.e,e);ls(KEYS.p,p);ls(KEYS.w,w);ls(KEYS.h,h);ls(KEYS.m,JSON.stringify(miles));ls(KEYS.n,JSON.stringify(notes));
+  idbPut({v:3,saved:Date.now(),e:entries,p:profiles,w:rawW,h:rawH,m:miles,n:notes}).catch(()=>{});
 }
 function lsJSON(k){try{const a=JSON.parse(ls(k)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
 function mergeById(...lists){const m=new Map();lists.forEach(l=>(l||[]).forEach(x=>{if(x&&x.id!==undefined&&!m.has(x.id))m.set(x.id,x)}));return [...m.values()]}
@@ -1642,6 +2164,8 @@ const localStore={
   async saveHeight(){persist()},
   async delHeight(){persist()},
   async saveMile(){persist()},
+  async saveNote(){persist()},
+  async delNote(){persist()},
   async delMile(){persist()},
   async bulk(){persist()}
 };
@@ -1674,7 +2198,8 @@ function syAll(rm){
   rawW.forEach(w=>ops.push({c:'weights',id:w.id,d:w}));
   rawH.forEach(h=>ops.push({c:'heights',id:h.id,d:h}));
   miles.forEach(m=>ops.push({c:'milestones',id:m.id,d:m}));
-  if(rm){[['weights',rawW],['heights',rawH],['milestones',miles]].forEach(([c,arr])=>{
+  notes.forEach(n=>ops.push({c:'catatan',id:n.id,d:n}));
+  if(rm){[['weights',rawW],['heights',rawH],['milestones',miles],['catatan',notes]].forEach(([c,arr])=>{
     const have=new Set(arr.map(x=>x.id));
     Object.keys(SY.tree[c]||{}).forEach(k=>{if(!have.has(k))ops.push({c:c,id:k,d:null})});
   })}
@@ -1700,18 +2225,21 @@ const syncStore={
   async delWeight(id){persist();await syPush([{c:'weights',id:id,d:null}])},
   async saveHeight(h){persist();await syPush([{c:'heights',id:h.id,d:h}])},
   async delHeight(id){persist();await syPush([{c:'heights',id:id,d:null}])},
+  async saveNote(n){persist();await syPush([{c:'catatan',id:n.id,d:n}])},
+  async delNote(id){persist();await syPush([{c:'catatan',id:id,d:null}])},
   async saveMile(m){persist();await syPush([{c:'milestones',id:m.id,d:m}])},
   async delMile(id){persist();await syPush([{c:'milestones',id:id,d:null}])},
   async bulk(){persist();await syPush(syAll(true))}
 };
 const store={};
-['add','del','saveProfile','delProfile','saveWeight','delWeight','saveHeight','delHeight','saveMile','delMile','bulk'].forEach(m=>{store[m]=(...a)=>SY.on?syncStore[m](...a):localStore[m](...a)});
+['add','del','saveProfile','delProfile','saveWeight','delWeight','saveHeight','delHeight','saveMile','delMile','saveNote','delNote','bulk'].forEach(m=>{store[m]=(...a)=>SY.on?syncStore[m](...a):localStore[m](...a)});
 function syRender(){
   const t=SY.tree;
   setProfiles(Object.values(t.profiles||{}));
   setWeights(Object.values(t.weights||{}));
   setHeights(Object.values(t.heights||{}));
   setMiles(Object.values(t.milestones||{}));
+  setNotes(Object.values(t.catatan||{}));
   setEntries(Object.values(t.feeds||{}));
   persist();
 }
@@ -1767,7 +2295,7 @@ function syBoot(){
   if(m){
     try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}
     $('syurl').value=decodeURIComponent(m[1]);$('sykode').value=m[2];
-    tab('profil');syMsg('Undangan diterima. Tekan Sambungkan untuk bergabung.');
+    sKind=0;tab('bagikan');renderSet();syMsg('Undangan diterima. Tekan Sambungkan untuk bergabung.');
   }
   const u=ls('sy-url'),k=ls('sy-kode');
   if(u&&k&&ls('sy-joined-'+k)){SY.url=u;SY.kode=k;SY.on=true;$('syurl').value=u;$('sykode').value=k;syStart()}
@@ -1787,17 +2315,17 @@ $('syoffbtn').onclick=()=>{
 function backupNote(){
   const n=entries.length+weights.length,t=Number(ls('minum-cadangan'))||0,days=t?Math.floor((Date.now()-t)/864e5):null;
   if(!n)return 'Data tersimpan di HP ini.';
-  if(days===null)return 'Data tersimpan di HP ini. Belum pernah dicadangkan: buka tab Bagikan, lalu Unduh file.';
+  if(days===null)return 'Data tersimpan di HP ini. Belum pernah dicadangkan: buka ⚙️ Pengaturan, lalu Cadangkan.';
   if(days>=7)return 'Data tersimpan di HP ini. Cadangan terakhir '+days+' hari lalu. Sebaiknya unduh cadangan baru.';
   return 'Data tersimpan di HP ini. Cadangan terakhir '+(days?days+' hari lalu':'hari ini')+'.';
 }
 (async()=>{
   /* 1. baca localStorage (termasuk kunci lama), 2. gabungkan dengan IndexedDB, 3. baru boleh menulis */
   let le=lsJSON(KEYS.e),lp=lsJSON(KEYS.p),lw=lsJSON(KEYS.w).concat(lsJSON(KEYS.old));
-  let ie=[],ip=[],iw=[],ih=[],lh=lsJSON(KEYS.h),im=[],lm=lsJSON(KEYS.m);
-  try{const r=await Promise.race([idbGet(),new Promise(res=>setTimeout(()=>res(null),2500))]);if(r){ie=r.e||[];ip=r.p||[];iw=r.w||[];ih=r.h||[];im=r.m||[]}}catch(e){}
+  let ie=[],ip=[],iw=[],ih=[],lh=lsJSON(KEYS.h),im=[],lm=lsJSON(KEYS.m),inn=[],ln=lsJSON(KEYS.n);
+  try{const r=await Promise.race([idbGet(),new Promise(res=>setTimeout(()=>res(null),2500))]);if(r){ie=r.e||[];ip=r.p||[];iw=r.w||[];ih=r.h||[];im=r.m||[];inn=r.n||[]}}catch(e){}
   const E=mergeById(le,ie),P=mergeById(lp,ip),W=dedupeWeights(canonW(lw.concat(iw))).keep;
-  setEntries(E);setProfiles(P);setWeights(W);setHeights(dedupeWeights(canonH(lh.concat(ih)),hid).keep);setMiles(mergeById(lm,im));
+  setEntries(E);setProfiles(P);setWeights(W);setHeights(dedupeWeights(canonH(lh.concat(ih)),hid).keep);setMiles(mergeById(lm,im));setNotes(mergeById(ln,inn));
   booted=true;persist();
   status(backupNote());syBoot();
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
