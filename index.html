@@ -134,7 +134,7 @@ main{padding-bottom:120px}
 .snack{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 .hmeta{font-size:.72rem;color:var(--mute);font-weight:700;line-height:1.2;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hmeta:empty{display:none}
 .srow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:.92rem}.srow:first-of-type{border-top:0}.srow b{text-align:right}
-#ckind,#rkind,#shsub{flex-wrap:nowrap;gap:6px}#shsub{margin-bottom:12px}#ckind .chip,#rkind .chip,#shsub .chip{flex:1;padding:9px 2px;text-align:center;font-size:.88rem;white-space:nowrap}
+#ckind,#rkind{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#ckind .chip,#rkind .chip{padding:8px 0;min-width:0;border-width:1.5px;min-height:46px;font-size:.72rem;letter-spacing:-.2px;font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden}#ckind,#rkind{margin-top:10px}@media(max-width:360px){#ckind .chip,#rkind .chip{font-size:.64rem;letter-spacing:-.3px}}#shsub{flex-wrap:nowrap;gap:6px}#shsub{margin-bottom:12px}#ckind .chip,#rkind .chip,#shsub .chip{flex:1;padding:9px 2px;text-align:center;font-size:.88rem;white-space:nowrap}
 .hero{position:sticky;top:6px;z-index:30;box-shadow:0 8px 0 0 var(--bg)}
 .hero::before{content:"";position:absolute;left:0;right:0;top:-6px;height:6px;background:var(--bg)}
 .hero .hmrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -185,7 +185,7 @@ main{padding-bottom:120px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal .ch{font-size:.72rem;color:var(--mute);padding:4px 0}
 .cal .cd{border:0;background:var(--line);color:var(--ink);border-radius:10px;min-height:42px;font:inherit;font-weight:700;cursor:pointer}.cal .cd.td{outline:2px solid var(--ink)}.cal .cd.pk{background:var(--prh);color:#fff}
 table.mt{width:100%;border-collapse:collapse;font-size:.9rem}table.mt td{padding:8px 4px;border-top:1px solid var(--line)}
-#cvbody input[type=number],#linginput input[type=number]{width:100%;margin-top:12px;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+#cvbody input[type=number],#linginput input[type=number],#pumpinput input[type=number],#pvbody input[type=number]{width:100%;margin-top:12px;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
 
 .hero .gear{z-index:3;position:absolute;top:4px;right:6px;border:0;background:transparent;font-size:1.15rem;line-height:1;padding:6px;border-radius:10px;cursor:pointer;min-width:36px;min-height:36px}
 .hero .lbl{padding-right:34px}
@@ -284,6 +284,7 @@ body.on-profil .hero .cap{font-size:.78rem}
 body.on-profil .hpanel{margin-top:8px;padding:8px 10px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
 body.on-profil .hpanel .ptt{margin:0;font-size:.78rem}
 body.on-profil .pchip{min-height:30px;font-size:.74rem;padding:0 10px}
+body .hero .bar i.over{background:#ff4d4f}body .hero .bar i.warn{background:#ffc83d}
 </style>
 </head>
 <body>
@@ -371,6 +372,14 @@ body.on-profil .pchip{min-height:30px;font-size:.74rem;padding:0 10px}
         <button type="button" class="save" id="hsave" style="margin-top:14px">Simpan tinggi</button>
         <div class="toast" id="hmsg"></div>
       </div>
+    </div>
+    <div id="pumpinput" class="hide">
+      <div class="card"><h2>Pumping ibu: sisi mana?</h2>
+        <div class="chips" style="flex-wrap:nowrap;gap:8px"><button type="button" class="chip" data-ps="L" style="flex:1;min-height:48px">Kiri</button><button type="button" class="chip" data-ps="R" style="flex:1;min-height:48px">Kanan</button><button type="button" class="chip" data-ps="B" style="flex:1;min-height:48px">Keduanya</button></div>
+        <div style="display:flex;gap:8px;margin-top:6px"><div style="flex:1"><label class="fld" for="pp-ml">Jumlah (ml)</label><input id="pp-ml" type="number" inputmode="numeric" min="5" max="500" placeholder="Misalnya 85"></div><div style="flex:1"><label class="fld" for="pp-min">Lama (menit)</label><input id="pp-min" type="number" inputmode="numeric" min="0" max="120" placeholder="Misalnya 15"></div></div></div>
+      <div class="card"><h2>Kapan?</h2><div class="chips" style="flex-wrap:nowrap;gap:6px"><button type="button" class="chip" data-pw="0" style="flex:1;padding:10px 4px;font-size:.82rem;white-space:nowrap">Sekarang</button><button type="button" class="chip" data-pw="15" style="flex:1;padding:10px 4px;font-size:.82rem;white-space:nowrap">15 m lalu</button><button type="button" class="chip" data-pw="30" style="flex:1;padding:10px 4px;font-size:.82rem;white-space:nowrap">30 m lalu</button><button type="button" class="chip" data-pw="60" style="flex:1;padding:10px 4px;font-size:.82rem;white-space:nowrap">1 j lalu</button></div>
+        <button type="button" class="save" data-pgo="1" style="margin-top:12px">Simpan pumping</button></div>
+      <p class="sub" style="text-align:center" id="ppmsg" role="status"></p>
     </div>
     <div id="linginput" class="hide">
       <div class="lk" id="lkc"><button type="button" class="chip" data-lk="lila">LiLA</button><button type="button" class="chip" data-lk="kepala">Lingkar kepala</button></div>
@@ -472,6 +481,7 @@ body.on-profil .pchip{min-height:30px;font-size:.74rem;padding:0 10px}
       <div class="toast" id="remindmsg"></div>
     </div>
     <div id="cview" class="hide"><div id="cvbody"></div></div>
+    <div id="pview" class="hide"><div id="pvbody"></div></div>
   </section>
   <section id="p-sehat" class="hide">
     <div class="chips" id="shsub"></div>
@@ -636,8 +646,8 @@ function renderHero(){
   if(gaps.length<2){$('hint').textContent='Rata-rata jarak minum muncul setelah beberapa catatan.';return}
   const avg=gaps.reduce((s,x)=>s+x,0)/gaps.length,p=m/avg;
   fill.style.width=Math.min(100,p*100)+'%';
-  if(p>=.9)fill.className='warn';
-  $('hint').textContent=(p>=.9?'Sudah mendekati jarak minum biasanya (±':'Biasanya minum tiap ±')+' '+dur(avg)+(p>=.9?').':'.');
+  if(p>=1)fill.className='over';else if(p>=.9)fill.className='warn';
+  $('hint').textContent=(p>=1?'Sudah melewati jarak minum biasanya (±':p>=.9?'Sudah mendekati jarak minum biasanya (±':'Biasanya minum tiap ±')+' '+dur(avg)+(p>=.9?').':'.');
 }
 function renderToday(){
   const k=dayKey(rwDay),now=Date.now(),E=mine().filter(x=>dayKey(x.t)===k);
@@ -1025,6 +1035,55 @@ function lingChart(L,ref){
    +'<text x="'+ml+'" y="'+(H-6)+'" font-size="10" style="fill:var(--mute)">'+shortDate(t0)+'</text><text x="'+(W-mr)+'" y="'+(H-6)+'" text-anchor="end" font-size="10" style="fill:var(--mute)">'+shortDate(t1)+'</text>';
   return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafik perkembangan"><title>Grafik perkembangan</title>'+g+'</svg>';
 }
+/* ---- Pumping ibu ---- */
+let pumpSide='R',pumpWhen=0,stokOpen=false;
+const PSIDE={L:'Kiri',R:'Kanan',B:'Keduanya'};
+function pumpUi(){document.querySelectorAll('[data-ps]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ps===pumpSide)));document.querySelectorAll('[data-pw]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.pw===pumpWhen)))}
+function ppMsg(t){const m=$('ppmsg');if(m){m.textContent=t;setTimeout(()=>{if(m.textContent===t)m.textContent=''},3500)}}
+function pumpSave(){
+  const a=active();if(!a)return;
+  const ml=Number(String($('pp-ml').value).replace(',','.')),mn=Number(String($('pp-min').value||0).replace(',','.'));
+  if(!(ml>=5&&ml<=500)){ppMsg('Isi jumlah ml antara 5 dan 500.');return}
+  if(!(mn>=0&&mn<=120)){ppMsg('Isi lama antara 0 dan 120 menit.');return}
+  const t=Date.now()-pumpWhen*60000;
+  nPut({id:'n_'+a.id+'_pp_'+t.toString(36)+Math.random().toString(36).slice(2,4),bayi:a.id,k:'pump',t:t,side:pumpSide,ml:Math.round(ml),min:Math.round(mn)});
+  $('pp-ml').value='';ppMsg('Pumping tersimpan.');
+}
+function stokInfo(a){
+  const fx=myN('stokfix').sort((x,y)=>y.t-x.t)[0],t0=fx?fx.t:0,base=fx?fx.ml:0,now=Date.now();
+  const pumped=myN('pump').filter(n=>n.t>t0&&n.t<=now).reduce((s,n)=>s+(n.ml||0),0);
+  const per=mine().filter(e=>e.type==='perah'),drunk=sumMl(per.filter(e=>e.t>t0&&e.t<=now));
+  const raw=base+pumped-drunk,d7=sumMl(per.filter(e=>e.t>now-7*864e5&&e.t<=now)),p7=myN('pump').filter(n=>n.t>now-7*864e5&&n.t<=now).reduce((s,n)=>s+(n.ml||0),0);
+  return {fx:fx,raw:raw,stok:Math.max(0,raw),d7:d7,p7:p7,avg:d7/7};
+}
+function renderPump(){
+  const el=$('pvbody');if(!el)return;const a=active();if(!a){el.innerHTML='';return}
+  if(el.querySelector('input:focus'))return;
+  const s=stokInfo(a),k=dayKey(Date.now()),P=myN('pump').sort((x,y)=>y.t-x.t),pt=P.filter(n=>dayKey(n.t)===k),pm=pt.reduce((q,n)=>q+(n.ml||0),0),dm=sumMl(mine().filter(e=>e.type==='perah'&&dayKey(e.t)===k));
+  const pct=Math.min(100,Math.round(s.stok/Math.max(s.avg*2,100)*100));
+  const left=s.avg>0?(s.stok/s.avg):null;
+  const leftTxt=left==null?'Belum bisa dihitung, butuh catatan ASI perah yang diminum.':left<1?'Cukup kurang dari 1 hari.':'Cukup sekitar '+(left<2?'1':Math.floor(left))+' hari.';
+  let h='<div class="card" style="background:var(--prh-s);border-color:#bfe4e0"><div class="sub" style="margin:0;color:#176f69">Stok ASI perah (perkiraan)</div><div class="wbig" style="color:#176f69">'+Math.round(s.stok)+' <small style="font-size:1rem">ml</small></div><div class="pbar" style="background:#fff"><i style="width:'+pct+'%;background:var(--prh)"></i></div><div class="sub" style="margin:0;color:#176f69">'+leftTxt+' 7 hari: dipompa '+s.p7+' ml, diminum bayi '+s.d7+' ml.</div>'
+   +(s.raw<0?'<div class="sub" style="margin:6px 0 0;color:var(--dbf)"><b>Diminum lebih banyak dari yang dipompa.</b> Koreksi stok supaya angkanya pas.</div>':'')
+   +(s.fx?'<div class="sub" style="margin:6px 0 0;color:#176f69">Terakhir dikoreksi '+fullDate(s.fx.t)+' ke '+s.fx.ml+' ml.</div>':'')
+   +(stokOpen?'<label class="fld" for="stokin" style="color:#176f69">Stok sebenarnya sekarang (ml)</label><input type="number" inputmode="numeric" id="stokin" min="0" max="5000" placeholder="Misalnya 300"><div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="save" data-pa="stoksave" style="flex:1;margin:0">Simpan koreksi</button><button type="button" class="ghost" data-pa="stokx" style="margin:0;width:auto">Batal</button></div>'
+     :'<button type="button" class="ghost" data-pa="stokopen" style="background:#fff">Koreksi stok</button>')+'</div>';
+  h+='<div class="card"><h2>Hari ini</h2><div class="sum"><div style="background:#e6f2fb"><b>'+pt.length+'x</b>sesi</div><div style="background:var(--prh-s)"><b>'+pm+' ml</b>dipompa</div><div style="background:var(--dbf-s)"><b>'+dm+' ml</b>diminum</div></div></div>';
+  h+='<div class="card"><h2>Sesi pumping</h2>'+(P.length?P.slice(0,15).map(n=>'<div class="srow"><span><b>'+PSIDE[n.side||'B']+(n.min?', '+n.min+' menit':'')+'</b><br><small style="color:var(--mute)">'+fullDate(n.t)+', '+hm(n.t)+'</small></span><b>'+n.ml+' ml <button type="button" class="link" data-pa="del" data-id="'+esc(n.id)+'">Hapus</button></b></div>').join(''):'<div class="empty">Belum ada catatan. Catat di tab Catat, pilihan Pumping.</div>')+'</div>';
+  el.innerHTML=h;
+}
+function pvEv(ev){
+  const b=ev.target.closest('[data-pa]');if(!b)return;const a=active();if(!a)return;const v=b.dataset.pa;
+  if(v==='stokopen'){stokOpen=true;renderPump();const i=$('stokin');if(i)i.focus();return}
+  if(v==='stokx'){stokOpen=false;renderPump();return}
+  if(v==='del'){nDrop(b.dataset.id);return}
+  if(v==='stoksave'){const x=Number(String($('stokin').value).replace(',','.'));if(!(x>=0&&x<=5000)){$('stokin').placeholder='Isi 0 sampai 5000';return}
+    const t=Date.now();stokOpen=false;$('stokin').blur();nPut({id:'n_'+a.id+'_sf_'+t.toString(36),bayi:a.id,k:'stokfix',t:t,ml:Math.round(x)})}
+}
+$('pvbody').onclick=pvEv;
+$('pumpinput').onclick=ev=>{const s=ev.target.closest('[data-ps]'),w=ev.target.closest('[data-pw]'),g=ev.target.closest('[data-pgo]');if(s){pumpSide=s.dataset.ps;pumpUi()}else if(w){pumpWhen=+w.dataset.pw;pumpUi()}else if(g)pumpSave()};
+pumpUi();
+
 function renderCV(){
   const el=$('cvbody');if(!el)return;const a=active();if(!a){el.innerHTML='';return}
   const sec=(k,title,hint)=>{
@@ -1451,7 +1510,7 @@ function statText(s){
   if(s.h)a.push(s.h+' catatan tinggi (baru atau diperbarui)');
   if(s.p)a.push(s.p+' profil baru');
   if(s.m)a.push(s.m+' tonggak baru');
-  if(s.n)a.push(s.n+' catatan kesehatan baru (imunisasi, jadwal, lingkar, dll.)');
+  if(s.n)a.push(s.n+' catatan baru (imunisasi, jadwal, lingkar, pumping, dll.)');
   return a.join(', ');
 }
 async function applyPlan(pl){
@@ -1604,8 +1663,10 @@ function renderHeight(){
     return '<div class="row"><span class="t" style="min-width:104px">'+fullDate(w.t)+'</span><span class="n">'+cmTxt(w.cm)+(p?'<small>'+trendTxt(w.cm-p.cm,'cm')+'</small>':'')+(w.cat?'<small>'+esc(w.cat)+'</small>':'')+'</span><button type="button" data-hdel="'+esc(w.id)+'" aria-label="Hapus tinggi '+cmTxt(w.cm)+'">Hapus</button></div>';
   }).join('')||'<div class="empty">Belum ada catatan tinggi.</div>';
 }
-mkChips($('ckind'),[['Minum',0],['Berat',1],['Tinggi',2],['Lingkar',3]],v=>{cKind=v;renderAll()});
-mkChips($('rkind'),[['Minum',0],['Berat',1],['Tinggi',2],['Lingkar',3]],v=>{rKind=v;renderAll()});
+const KIC=[['Minum',0,'Minum'],['Berat',1,'Berat'],['Tinggi',2,'Tinggi'],['Lingkar',3,'Lingkar'],['Pumping',4,'Pumping ibu']];
+mkChips($('ckind'),KIC.map(x=>[x[0],x[1]]),v=>{cKind=v;renderAll()});
+mkChips($('rkind'),KIC.map(x=>[x[0],x[1]]),v=>{rKind=v;renderAll()});
+['ckind','rkind'].forEach(id=>[...$(id).children].forEach((b,i)=>{b.setAttribute('aria-label',KIC[i][2]);b.title=KIC[i][2]}));
 $('cgoto').onclick=()=>tab('profil');
 function renderHdr(){
 }
@@ -1628,13 +1689,14 @@ function renderKinds(){
   const a=active();
   mark($('ckind'),cKind);mark($('rkind'),rKind);
   $('cminum').classList.toggle('hide',cKind!==0);
-  $('winput').classList.toggle('hide',!a||cKind!==1);$('hinput').classList.toggle('hide',!a||cKind!==2);$('linginput').classList.toggle('hide',!a||cKind!==3);{const d=$('cd-lila');if(d&&!d.value){const t=todayStr();d.value=t;d.max=t;$('cd-kepala').value=t;$('cd-kepala').max=t}}
+  $('winput').classList.toggle('hide',!a||cKind!==1);$('hinput').classList.toggle('hide',!a||cKind!==2);$('linginput').classList.toggle('hide',!a||cKind!==3);$('pumpinput').classList.toggle('hide',!a||cKind!==4);{const d=$('cd-lila');if(d&&!d.value){const t=todayStr();d.value=t;d.max=t;$('cd-kepala').value=t;$('cd-kepala').max=t}}
   $('cnone').classList.toggle('hide',!!a||cKind===0);
   $('rminum').classList.toggle('hide',rKind!==0);
-  $('wview').classList.toggle('hide',!a||rKind!==1);$('hview').classList.toggle('hide',!a||rKind!==2);$('cview').classList.toggle('hide',!a||rKind!==3);
+  $('wview').classList.toggle('hide',!a||rKind!==1);$('hview').classList.toggle('hide',!a||rKind!==2);$('cview').classList.toggle('hide',!a||rKind!==3);$('pview').classList.toggle('hide',!a||rKind!==4);
   $('wnone').classList.toggle('hide',!!a||rKind===0);
   $('gremind').classList.toggle('hide',!a||(rKind!==1&&rKind!==2));
   if(rKind===3)renderCV();
+  if(rKind===4)renderPump();
 }
 mkChips($('wmode'),[['Grafik WHO','who'],['Grafik KMS','kms']],v=>{wMode=v;renderWeight()});
 mkChips($('hchips'),[['30 hari',30],['90 hari',90],['Semua',0]],v=>{hRange=v;renderHeight()});
@@ -1748,7 +1810,7 @@ $('docdl').onclick=async()=>{
 const XMIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 let bkScope='total';
 const TBLN=['Profil','Minum','Berat','Tinggi','Tonggak','Catatan'];
-const NK=['imun','jadwal','dokter','lila','kepala','kelas','mpasi','pc','posy','pref'];
+const NK=['imun','jadwal','dokter','lila','kepala','kelas','mpasi','pc','posy','pref','pump','stokfix'];
 function umurBln(b,t){const p=profiles.find(x=>x.id===b);return p&&p.lahir?Math.round(ageM(p.lahir,t)*10)/10:''}
 function tables(){
   const asc=(x,y)=>x.t-y.t,nm=bayiNama;
@@ -1763,7 +1825,7 @@ function tables(){
 }
 function bkNames(){return bkScope==='total'?TBLN:[bkScope]}
 function bkInfoText(){
-  const t=tables(),n=bkNames().map(k=>t[k].rows.length+' '+({Profil:'profil',Minum:'catatan minum',Berat:'catatan berat',Tinggi:'catatan tinggi',Tonggak:'tonggak tercentang',Catatan:'catatan kesehatan'})[k]);
+  const t=tables(),n=bkNames().map(k=>t[k].rows.length+' '+({Profil:'profil',Minum:'catatan minum',Berat:'catatan berat',Tinggi:'catatan tinggi',Tonggak:'tonggak tercentang',Catatan:'catatan kesehatan dan pumping'})[k]);
   return 'Isi file: '+n.join(', ')+'.';
 }
 function bkSummary(){mark($('bkscope'),bkScope);$('bkinfo').textContent=bkInfoText()}
@@ -1834,7 +1896,7 @@ async function bkExport(kind,share){
   if(ok)ls('minum-cadangan',String(Date.now()));
   bkm(ok?(share?'Berbagi langsung tidak tersedia di sini, jadi file diunduh: ':'File diunduh: ')+info:'Unduhan tidak bisa dimulai dari sini.');
 }
-mkChips($('bkscope'),[['Semua data','total'],['Profil','Profil'],['Minum','Minum'],['Berat','Berat'],['Tinggi','Tinggi'],['Tonggak','Tonggak'],['Kesehatan','Catatan']],v=>{bkScope=v;bkSummary()});
+mkChips($('bkscope'),[['Semua data','total'],['Profil','Profil'],['Minum','Minum'],['Berat','Berat'],['Tinggi','Tinggi'],['Tonggak','Tonggak'],['Kes. dan pumping','Catatan']],v=>{bkScope=v;bkSummary()});
 $('bkxlsx').onclick=()=>bkExport('xlsx',false);
 $('bkcsv').onclick=()=>bkExport('csv',false);
 $('bkshare').onclick=()=>bkExport('xlsx',true);
